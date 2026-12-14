@@ -70,7 +70,7 @@ body{display:flex;flex-direction:column;background:#faf9fd}
 .solx .sol p{font-size:15px;line-height:1.38}
 .solx .src{right:auto;max-width:52%}
 .fx{font-family:ui-monospace,Consolas,monospace;font-size:13.5px;background:#f6f4fb;border-left:3px solid #6a4ce2;border-radius:4px;padding:6px 10px;margin:2px 0 4px;color:#222;white-space:pre-wrap}
-.solx table{font-size:13.5px;margin:2px 0 6px}.solx td,.solx th{padding:3px 8px 3px 0}
+.solx table,.solx table.dt{font-size:13.5px;margin:2px 0 6px}.solx td,.solx th,.solx table.dt td,.solx table.dt th{padding:3px 8px 3px 0}
 .arch{display:flex;align-items:center;justify-content:center;min-height:0;height:100%}
 .arch svg{height:100%;width:auto;max-width:560px;display:block}
 .arch .b rect{fill:#f5f2fc;stroke:#6a4ce2;stroke-width:1.5}
@@ -280,27 +280,12 @@ table.dt{font-size:15px;margin:0 0 8px}table.dt td,table.dt th{padding:6px 12px 
 </section>
 
 <section class="slide">
-<p class="k">Dans votre stack</p>
-<h2>Chaque bloc dans la stack actuelle</h2>
-<table class="dt">
-<tr><th>Bloc</th><th>Brique existante</th><th>Ce que j’ajoute</th></tr>
-<tr><td>1 · Comprendre</td><td>Buddi : formulaire, ou texte via LangGraph</td><td>nœud : filtres durs / souhaits, liens au référentiel</td></tr>
-<tr><td>Référentiel</td><td>Neo4j</td><td>formation → compétences (RNCP)</td></tr>
-<tr><td>2 · Récupérer</td><td>Elasticsearch 9</td><td>BM25 + vecteurs, fusion RRF</td></tr>
-<tr><td>3 · Classer</td><td>Elasticsearch 9</td><td>XGBoost en rescorer Learning To Rank</td></tr>
-<tr><td>4 · Afficher</td><td>Buddi</td><td>surlignage : la preuve dans le CV</td></tr>
-<tr><td>5 · Apprendre</td><td>tracking, en cours</td><td>+ rang, réponse, embauche</td></tr>
-</table>
-<p class="src">Stack présentée par Hellowork · Elastic, docs <a href="https://www.elastic.co/docs/reference/elasticsearch/rest-apis/retrievers/rrf-retriever" target="_blank" rel="noopener">« RRF retriever »</a> et <a href="https://www.elastic.co/docs/solutions/search/ranking/learning-to-rank-ltr" target="_blank" rel="noopener">« Learning To Rank »</a> (modèles d’arbres boostés, import via Eland).</p>
-</section>
-
-<section class="slide">
 <p class="k">Les données</p>
 <h2>Ce qu’on a sous la main</h2>
 <table class="dt">
 <tr><td><strong>Le profil</strong></td><td>CV + champs : métier, compétences, diplôme, école, lieu.</td></tr>
 <tr><td><strong>Les référentiels</strong></td><td>Hellowork + ROME, RNCP, FINESS.</td></tr>
-<tr><td><strong>Les traces</strong></td><td>Recruteurs : affiché, consulté, contacté. Candidats : candidatures, connexions.</td></tr>
+<tr><td><strong>Les traces</strong></td><td>Comportement des recruteurs et des candidats.</td></tr>
 </table>
 <p class="src"><a href="enonce.html">Énoncé</a>, « Données disponibles et contraintes ».</p>
 </section>
@@ -314,7 +299,7 @@ table.dt{font-size:15px;margin:0 0 8px}table.dt td,table.dt th{padding:6px 12px 
 <span class="t">+</span><div><p><strong>Ce que j’ajoute</strong> : séparer les <strong>filtres durs</strong>, qui excluent, des <strong>souhaits</strong>, qui font seulement monter. Et relier chaque mot au référentiel <strong>Neo4j</strong>, pour trouver aussi les synonymes.</p></div>
 <span class="t">⏱</span><div><p><strong>Latence</strong> : petit modèle dédié, cache des requêtes fréquentes, délai max ~1 s, sinon repli sur la recherche par mots.</p></div>
 </div>
-<div class="fil one"><div><b>Exemple · aide-soignante</b>« Aide-soignante de nuit, EHPAD près de Bordeaux, idéalement soins palliatifs »<br>→ Filtres durs : aide-soignant, <strong>DEAS</strong>, Bordeaux 30 km, nuit.<br>→ Souhait (« idéalement ») : soins palliatifs. Sans cette expérience, la candidate reste dans la liste, juste plus bas.</div></div>
+<div class="fil one"><div><b>Exemple · aide-soignante</b>« Aide-soignante de nuit, EHPAD près de Bordeaux, idéalement soins palliatifs »<br>→ Filtres durs : aide-soignant, <strong>DEAS</strong>, nuit.<br>→ Souhaits : près de Bordeaux (~30 km), soins palliatifs (« idéalement »). Une candidate un peu plus loin ou sans soins palliatifs reste dans la liste, juste plus bas.</div></div>
 <p class="src"><a href="https://www.helloworkplace.fr/cvtheque-ia-collegue/" target="_blank" rel="noopener">helloworkplace.fr (déc. 2025</a>, <a href="https://www.helloworkplace.fr/ia-hellowork-livre-blanc/" target="_blank" rel="noopener">août 2026)</a> · <a href="https://arxiv.org/abs/2509.09690" target="_blank" rel="noopener">Liu et al., CIKM 2025 (LinkedIn)</a>.</p>
 </div>
 <div class="arch"></div>
@@ -348,21 +333,24 @@ table.dt{font-size:15px;margin:0 0 8px}table.dt td,table.dt th{padding:6px 12px 
 <div class="arch"></div>
 </section>
 
-<section class="slide" data-solve="P5">
+<section class="slide solx" data-arch="c" data-solve="P5">
+<div class="txt">
 <p class="k">Solution · la cible</p>
 <h2>Ce que le modèle apprend : une note de 0 à 5</h2>
 <table class="dt">
-<tr><th>Note</th><th>Ce qui s’est passé pour un profil affiché</th></tr>
-<tr><td>0</td><td>ignoré</td></tr>
+<tr><th>Note</th><th>Profil affiché</th><th>Collecte</th></tr>
+<tr><td>0</td><td>ignoré</td><td rowspan="4">tracking en cours</td></tr>
 <tr><td>1</td><td>consulté</td></tr>
 <tr><td>2</td><td>enregistré</td></tr>
 <tr><td>3</td><td>contacté</td></tr>
-<tr><td><strong>4</strong></td><td><strong>le candidat a répondu</strong></td></tr>
-<tr><td><strong>5</strong></td><td><strong>le candidat a eu le poste</strong></td></tr>
+<tr><td><strong>4</strong></td><td><strong>a répondu</strong></td><td><strong>à ajouter</strong> : messagerie + boutons « intéressé / pas intéressé »</td></tr>
+<tr><td><strong>5</strong></td><td><strong>a eu le poste</strong></td><td><strong>à ajouter</strong> : question au recruteur à la clôture + statut « en poste »</td></tr>
 </table>
-<p>Sans réponse après 14 jours : échec. Le classement (bloc 3) prédit cette note ; les traces (bloc 5) la fournissent.</p>
+<p>Sans réponse après 14 jours : échec. <strong>En attendant</strong> les notes 4 et 5 : activité du candidat dans les 7 jours.</p>
 <div class="fil one"><div><b>Exemple · aide-soignante</b>Contactée lundi, répond jeudi, embauchée : note 5.</div></div>
-<p class="src"><a href="https://arxiv.org/abs/1809.06473" target="_blank" rel="noopener">Ramanath et al., CIKM 2018 (LinkedIn)</a>.</p>
+<p class="src"><a href="https://arxiv.org/abs/1809.06473" target="_blank" rel="noopener">Ramanath et al., CIKM 2018 (LinkedIn)</a> · Points de collecte : hypothèses à valider avec les équipes produit.</p>
+</div>
+<div class="arch"></div>
 </section>
 
 <section class="slide solx" data-arch="c" data-solve="P6">
@@ -372,10 +360,11 @@ table.dt{font-size:15px;margin:0 0 8px}table.dt td,table.dt th{padding:6px 12px 
 <div class="sol">
 <span class="t">P6</span><div><p><strong>XGBoost</strong> (LambdaMART), dans Elasticsearch, prédit la note de chacun des 500, puis pénalise les profils très sollicités :</p><div class="mx"><math display="block"><mtext>score</mtext><mo>=</mo><msub><mrow><mi>f</mi></mrow><mrow><mtext>XGB</mtext></mrow></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>−</mo><mi>β</mi><mi>log</mi><mo>(</mo><mn>1</mn><mo>+</mo><msub><mrow><mi>n</mi></mrow><mrow><mtext>7&#160;j</mtext></mrow></msub><mo>)</mo></math></div></div>
 <span class="t"></span><div><p>Variables : mots, sens, compétences, distance, fraîcheur, <strong>activité récente</strong>.</p></div>
+<span class="t">+</span><div><p>Pas dix profils identiques en tête.</p><p><strong>Profils équivalents : ordre varié entre recruteurs</strong>, pour répartir les sollicitations.</p></div>
 <span class="t">P7</span><div><p>Profil nouveau : valeurs empruntées aux profils proches.</p></div>
 </div>
 <div class="fil one"><div><b>Exemple · aide-soignante</b>Deux aides-soignantes équivalentes : celle qui a postulé cette semaine passe devant celle inactive depuis huit mois.</div></div>
-<p class="src"><a href="https://www.microsoft.com/en-us/research/publication/from-ranknet-to-lambdarank-to-lambdamart-an-overview/" target="_blank" rel="noopener">Burges 2010 (LambdaMART)</a> · <a href="https://arxiv.org/abs/1603.02754" target="_blank" rel="noopener">Chen & Guestrin, KDD 2016 (XGBoost)</a> · <a href="https://www.elastic.co/docs/solutions/search/ranking/learning-to-rank-ltr" target="_blank" rel="noopener">Elastic, Learning To Rank</a>.</p>
+<p class="src"><a href="https://www.microsoft.com/en-us/research/publication/from-ranknet-to-lambdarank-to-lambdamart-an-overview/" target="_blank" rel="noopener">Burges 2010 (LambdaMART)</a> · <a href="https://arxiv.org/abs/1603.02754" target="_blank" rel="noopener">Chen & Guestrin, KDD 2016 (XGBoost)</a> · <a href="https://www.elastic.co/docs/solutions/search/ranking/learning-to-rank-ltr" target="_blank" rel="noopener">Elastic, Learning To Rank</a> · <a href="https://www.cs.cmu.edu/~jgc/publication/MMR_DiversityBased_Reranking_SIGIR_1998.pdf" target="_blank" rel="noopener">Carbonell & Goldstein, SIGIR 1998</a>.</p>
 </div>
 <div class="arch"></div>
 </section>
@@ -386,10 +375,9 @@ table.dt{font-size:15px;margin:0 0 8px}table.dt td,table.dt th{padding:6px 12px 
 <h2>Afficher une preuve, pas un argumentaire</h2>
 <div class="sol">
 <span class="t">→</span><div><p>Top 30 : les critères <strong>trouvés</strong>, avec la ligne du CV qui les prouve. Pas de texte de LLM.</p></div>
-<span class="t">+</span><div><p>Pas dix profils identiques en tête.</p><p><strong>Profils équivalents : ordre varié entre recruteurs</strong>, pour répartir les sollicitations.</p></div>
 </div>
 <div class="fil one"><div><b>Exemple · développeur web</b>✓ React · 4 ans · « Développeur front, 2020-2024 »<br>✓ Node.js · cité dans 2 expériences<br>~ 22 km · ~ 6 ans d’expérience (souhait : 3 à 5)</div></div>
-<p class="src"><a href="https://arxiv.org/abs/2006.14779" target="_blank" rel="noopener">Bansal et al., CHI 2021</a> · <a href="https://www.cs.cmu.edu/~jgc/publication/MMR_DiversityBased_Reranking_SIGIR_1998.pdf" target="_blank" rel="noopener">Carbonell & Goldstein, SIGIR 1998</a>.</p>
+<p class="src"><a href="https://arxiv.org/abs/2006.14779" target="_blank" rel="noopener">Bansal et al., CHI 2021</a>.</p>
 </div>
 <div class="arch"></div>
 </section>
@@ -400,7 +388,7 @@ table.dt{font-size:15px;margin:0 0 8px}table.dt td,table.dt th{padding:6px 12px 
 <h2>Apprendre : des traces aux notes</h2>
 <div class="sol">
 <span class="t">→</span><div><p>Chaque profil affiché reçoit sa note à partir des traces (vue, enregistrement, contact, réponse, embauche), puis le modèle est réentraîné sur ces notes.</p></div>
-<span class="t">P7</span><div><p>Biais de position : un exemple en bas de liste compte <strong>plus</strong> :</p><div class="mx"><math display="block"><msub><mrow><mi>w</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>p</mi><mo>(</mo><msub><mrow><mtext>rang</mtext></mrow><mrow><mi>i</mi></mrow></msub><mo>)</mo></mrow></mfrac></math></div></div>
+<span class="t">P7</span><div><p>Biais de position (rang affiché à journaliser) : un exemple en bas de liste compte <strong>plus</strong> :</p><div class="mx"><math display="block"><msub><mrow><mi>w</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>p</mi><mo>(</mo><msub><mrow><mtext>rang</mtext></mrow><mrow><mi>i</mi></mrow></msub><mo>)</mo></mrow></mfrac></math></div></div>
 </div>
 <div class="fil one"><div><b>Exemple · aide-soignante</b>Contactée en 25<sup>e</sup> position : ce contact pèse plus qu’un contact en 1<sup>re</sup> position, car peu de recruteurs descendent aussi bas.</div></div>
 <p class="src"><a href="https://www.cs.cornell.edu/~tj/publications/joachims_etal_17a.pdf" target="_blank" rel="noopener">Joachims et al., WSDM 2017</a> · <a href="https://arxiv.org/abs/1812.05161" target="_blank" rel="noopener">Agarwal et al., WSDM 2019</a>.</p>
@@ -408,28 +396,15 @@ table.dt{font-size:15px;margin:0 0 8px}table.dt td,table.dt th{padding:6px 12px 
 <div class="arch"></div>
 </section>
 
-<section class="slide">
-<p class="k">Solution · collecte</p>
-<h2>Collecter ce qui manque aujourd’hui</h2>
-<table class="dt">
-<tr><th>Signal</th><th>Pourquoi</th><th>Comment le collecter</th></tr>
-<tr><td><strong>Rang affiché</strong></td><td>biais de position</td><td>journal des affichages</td></tr>
-<tr><td><strong>Réponse</strong></td><td>note 4</td><td>messagerie Buddi + boutons « intéressé / pas intéressé »</td></tr>
-<tr><td><strong>Embauche</strong></td><td>note 5</td><td>question au recruteur à la clôture + statut « en poste »</td></tr>
-</table>
-<p>Branché sur le tracking en cours. <strong>En attendant</strong> : activité du candidat dans les 7 jours.</p>
-<p class="src">Hypothèses sur les points de collecte, à valider avec les équipes produit.</p>
-</section>
-
 <section class="slide solx" data-arch="v" data-solve="P8,P9">
 <div class="txt">
 <p class="k">Solution · transverse</p>
 <h2>Évaluer avant et après la mise en ligne</h2>
 <div class="sol">
-<span class="t">P8</span><div><p><strong>Hors ligne</strong> : les bonnes notes en haut ?</p><div class="mx"><math display="block"><mtext>NDCG@30</mtext><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mtext>IDCG</mtext></mrow></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mn>30</mn></munderover><mfrac><mrow><msup><mrow><mn>2</mn></mrow><mrow><msub><mrow><mi>y</mi></mrow><mrow><mi>i</mi></mrow></msub></mrow></msup><mo>−</mo><mn>1</mn></mrow><mrow><msub><mrow><mi>log</mi></mrow><mrow><mn>2</mn></mrow></msub><mo>(</mo><mi>i</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></mfrac></math></div></div>
-<span class="t">P9</span><div><p><strong>En ligne</strong> : interleaving, puis A/B <strong>par marché</strong> :</p><div class="mx"><math display="block"><mi>n</mi><mo>≈</mo><mfrac><mrow><mn>16</mn><msup><mrow><mi>σ</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><msup><mrow><mi>Δ</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></mfrac><mtext>&#160;&#160;profils par bras</mtext></math></div></div>
+<span class="t">P8</span><div><p><strong>Hors ligne</strong> : rejouer des recherches passées et vérifier que les profils qui ont abouti remontent en tête. Un premier filtre, pas une preuve.</p></div>
+<span class="t">P9</span><div><p><strong>En ligne</strong>, en deux temps :</p><p><strong>1 · Test rapide, l’interleaving</strong> : les deux classements mélangés dans une même liste. On élimine vite les versions que les recruteurs ne préfèrent pas.</p><p><strong>2 · Test long, l’A/B par marché</strong> (métier × zone), sur la version retenue : il confirme le vrai gain en contacts qui aboutissent, sans que les deux versions se disputent les mêmes candidats.</p></div>
 </div>
-<p class="src"><a href="https://doi.org/10.1145/582415.582418" target="_blank" rel="noopener">Järvelin & Kekäläinen 2002</a> · <a href="https://www.cs.cornell.edu/people/tj/publications/chapelle_etal_12a.pdf" target="_blank" rel="noopener">Chapelle et al., TOIS 2012</a> · <a href="https://ai.stanford.edu/~ronnyk/2009controlledExperimentsOnTheWebSurvey.pdf" target="_blank" rel="noopener">Kohavi et al. 2009</a>.</p>
+<p class="src"><a href="https://www.cs.cornell.edu/people/tj/publications/chapelle_etal_12a.pdf" target="_blank" rel="noopener">Chapelle et al., TOIS 2012</a> · <a href="https://ai.stanford.edu/~ronnyk/2009controlledExperimentsOnTheWebSurvey.pdf" target="_blank" rel="noopener">Kohavi et al. 2009</a>.</p>
 </div>
 <div class="arch"></div>
 </section>
@@ -447,26 +422,10 @@ table.dt{font-size:15px;margin:0 0 8px}table.dt td,table.dt th{padding:6px 12px 
 <div class="arch"></div>
 </section>
 
-<section class="slide solx final" data-arch="" data-solve="">
-<div class="txt">
-<p class="k">Notre réponse à l’énoncé</p>
-<h2>L’architecture complète</h2>
-<div class="sol">
-<span class="t">1</span><div><p>Comprendre : Buddi, formulaire ou texte via LangGraph.</p></div>
-<span class="t">2</span><div><p>Récupérer : Elasticsearch 9, mots + sens, RRF → 500 profils.</p></div>
-<span class="t">3</span><div><p>Classer : XGBoost en rescorer Learning To Rank, notes 0 à 5.</p></div>
-<span class="t">4</span><div><p>Afficher : top 30 et critères appariés.</p></div>
-<span class="t">5</span><div><p>Apprendre : notes 0 à 5, corrigées de la position.</p></div>
-</div>
-<p class="src">Sources détaillées : <a href="recherche.html">onglet Recherche</a>.</p>
-</div>
-<div class="arch"></div>
-</section>
-
 <section class="slide">
 <p class="k">Regard critique</p>
 <h2>Forces et faiblesses</h2>
-<div class="vs"><div class="yes"><b>Forces</b><p>Dans la stack actuelle. Vise le contact qui aboutit. Rapide. Évaluation qui tient compte de la concurrence.</p></div><div class="no"><b>Faiblesses</b><p>Réponse et embauche pas encore collectées. Learning To Rank selon la licence. Compétences déduites parfois fausses. Gain mots + sens à mesurer. Biais des recruteurs.</p></div></div>
+<div class="vs"><div class="yes"><b>Forces</b><p>Dans la stack actuelle. Vise le contact qui aboutit. Rapide. Évaluation qui tient compte de la concurrence.</p></div><div class="no"><b>Faiblesses</b><p>Réponse et embauche pas encore collectées. Compétences déduites parfois fausses. Gain mots + sens à mesurer. Biais des recruteurs.</p></div></div>
 <p class="src">Chaque faiblesse a sa mesure dans le plan d’évaluation.</p>
 </section>
 
@@ -511,10 +470,10 @@ table.dt{font-size:15px;margin:0 0 8px}table.dt td,table.dt th{padding:6px 12px 
     q:[0,124,260,84,"1 · Comprendre",["Buddi + LangGraph","filtres durs vs souhaits"],""],
     e:[346,0,138,332,"Données",["CV + champs","école, diplôme","activité","Neo4j :","référentiel","+ RNCP","+ FINESS"],"lane"],
     r:[0,248,260,84,"2 · Récupérer",["ES9 : BM25 + vecteurs","retriever RRF → 500"],""],
-    c:[0,372,260,84,"3 · Classer",["ES9 : rescorer LTR","XGBoost, notes 0-5"],""],
-    a:[0,496,260,84,"4 · Afficher",["Buddi : top 30","+ surlignage preuve"],""],
+    c:[0,372,260,84,"3 · Classer",["ES9 : XGBoost LTR, notes 0-5","+ ordre différent"],""],
+    a:[0,496,260,84,"4 · Afficher",["Buddi : top 30","justifié par le CV"],""],
     l:[346,372,138,208,"5 · Apprendre",["tracking :","rang, contact","réponse, poste","→ notes 0-5","poids","1/p(rang)","↺ réentraîne"],"lane"],
-    v:[0,620,484,64,"Évaluer",["NDCG@30 → interleaving → A/B par marché"],"tr"],
+    v:[0,620,484,64,"Évaluer",["hors ligne → interleaving → A/B par marché"],"tr"],
     g:[0,724,484,64,"Garde-fous",["test du prénom · exposition · RGPD, AI Act"],"tr"]};
   var MONO={};
   var AR=[["q","rec","M130 84 V118","texte ou formulaire",140,106],["r","q","M130 208 V242","filtres + souhaits",140,230],["c","r","M130 332 V366","500 profils",140,354],["a","c","M130 456 V490","profils classés",140,478],["v","a","M130 580 V614","mesures",140,602],["g","v","M130 684 V718","contrôles",140,706],["e","q","M346 166 H266","référentiel",305,157,1],["e","r","M346 290 H266","profils",305,281,1],["l","c","M346 414 H266","modèle",305,405,1],["l","a","M260 538 H340","actions",302,529,1]];
