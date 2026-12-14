@@ -348,12 +348,29 @@ table.dt{font-size:15px;margin:0 0 8px}table.dt td,table.dt th{padding:6px 12px 
 <div class="arch"></div>
 </section>
 
+<section class="slide" data-solve="P5">
+<p class="k">Solution · la cible</p>
+<h2>Ce que le modèle apprend : une note de 0 à 5</h2>
+<table class="dt">
+<tr><th>Note</th><th>Ce qui s’est passé pour un profil affiché</th></tr>
+<tr><td>0</td><td>ignoré</td></tr>
+<tr><td>1</td><td>consulté</td></tr>
+<tr><td>2</td><td>enregistré</td></tr>
+<tr><td>3</td><td>contacté</td></tr>
+<tr><td><strong>4</strong></td><td><strong>le candidat a répondu</strong></td></tr>
+<tr><td><strong>5</strong></td><td><strong>le candidat a eu le poste</strong></td></tr>
+</table>
+<p>Sans réponse après 14 jours : échec. Le classement (bloc 3) prédit cette note ; les traces (bloc 5) la fournissent.</p>
+<div class="fil one"><div><b>Exemple · aide-soignante</b>Contactée lundi, répond jeudi, embauchée : note 5.</div></div>
+<p class="src"><a href="https://arxiv.org/abs/1809.06473" target="_blank" rel="noopener">Ramanath et al., CIKM 2018 (LinkedIn)</a>.</p>
+</section>
+
 <section class="slide solx" data-arch="c" data-solve="P6">
 <div class="txt">
 <p class="k">Solution · bloc 3</p>
 <h2>Classer : un contact qui aboutit</h2>
 <div class="sol">
-<span class="t">P6</span><div><p><strong>XGBoost</strong> (LambdaMART), dans Elasticsearch, classe les 500 sur les notes 0 à 5, puis pénalise les profils très sollicités :</p><div class="mx"><math display="block"><mtext>score</mtext><mo>=</mo><msub><mrow><mi>f</mi></mrow><mrow><mtext>XGB</mtext></mrow></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>−</mo><mi>β</mi><mi>log</mi><mo>(</mo><mn>1</mn><mo>+</mo><msub><mrow><mi>n</mi></mrow><mrow><mtext>7&#160;j</mtext></mrow></msub><mo>)</mo></math></div></div>
+<span class="t">P6</span><div><p><strong>XGBoost</strong> (LambdaMART), dans Elasticsearch, prédit la note de chacun des 500, puis pénalise les profils très sollicités :</p><div class="mx"><math display="block"><mtext>score</mtext><mo>=</mo><msub><mrow><mi>f</mi></mrow><mrow><mtext>XGB</mtext></mrow></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>−</mo><mi>β</mi><mi>log</mi><mo>(</mo><mn>1</mn><mo>+</mo><msub><mrow><mi>n</mi></mrow><mrow><mtext>7&#160;j</mtext></mrow></msub><mo>)</mo></math></div></div>
 <span class="t"></span><div><p>Variables : mots, sens, compétences, distance, fraîcheur, <strong>activité récente</strong>.</p></div>
 <span class="t">P7</span><div><p>Profil nouveau : valeurs empruntées aux profils proches.</p></div>
 </div>
@@ -377,15 +394,15 @@ table.dt{font-size:15px;margin:0 0 8px}table.dt td,table.dt th{padding:6px 12px 
 <div class="arch"></div>
 </section>
 
-<section class="slide solx" data-arch="l" data-solve="P5,P7">
+<section class="slide solx" data-arch="l" data-solve="P7">
 <div class="txt">
 <p class="k">Solution · bloc 5</p>
-<h2>Apprendre : des traces aux étiquettes</h2>
+<h2>Apprendre : des traces aux notes</h2>
 <div class="sol">
-<span class="t">P5</span><div><p>Note par profil affiché : 0 ignoré, 1 consulté, 2 enregistré, 3 contacté, <strong>4 a répondu</strong>, <strong>5 a eu le poste</strong>. Sans réponse après 14 jours : échec.</p></div>
+<span class="t">→</span><div><p>Chaque profil affiché reçoit sa note à partir des traces (vue, enregistrement, contact, réponse, embauche), puis le modèle est réentraîné sur ces notes.</p></div>
 <span class="t">P7</span><div><p>Biais de position : un exemple en bas de liste compte <strong>plus</strong> :</p><div class="mx"><math display="block"><msub><mrow><mi>w</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>p</mi><mo>(</mo><msub><mrow><mtext>rang</mtext></mrow><mrow><mi>i</mi></mrow></msub><mo>)</mo></mrow></mfrac></math></div></div>
 </div>
-<div class="fil one"><div><b>Exemple · aide-soignante</b>Contactée lundi, répond jeudi, embauchée : note 5.</div></div>
+<div class="fil one"><div><b>Exemple · aide-soignante</b>Contactée en 25<sup>e</sup> position : ce contact pèse plus qu’un contact en 1<sup>re</sup> position, car peu de recruteurs descendent aussi bas.</div></div>
 <p class="src"><a href="https://www.cs.cornell.edu/~tj/publications/joachims_etal_17a.pdf" target="_blank" rel="noopener">Joachims et al., WSDM 2017</a> · <a href="https://arxiv.org/abs/1812.05161" target="_blank" rel="noopener">Agarwal et al., WSDM 2019</a>.</p>
 </div>
 <div class="arch"></div>
