@@ -119,6 +119,7 @@ table.dt{font-size:15px;margin:0 0 8px}table.dt td,table.dt th{padding:6px 12px 
 .prog{position:fixed;left:0;top:0;height:3px;background:var(--accent);transition:width .2s;z-index:9}
 @media (max-width:860px){.frame{aspect-ratio:auto;grid-template-columns:1fr}.pbox{max-height:170px;border-right:0;border-bottom:1px solid var(--line)}.slide{padding:26px 22px 60px}.slide h2{font-size:24px}.slide p,.slide li{font-size:16px}.row,.row.two,.row.four,.vs,.grid{grid-template-columns:1fr}.steps{flex-direction:column}.slide .big{font-size:48px}.slide .src{left:22px;right:22px}}
 @media print{nav.top,.bar,.prog{display:none}}
+.src a{color:inherit;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:2px}.src a:hover{color:#5b3fd6;text-decoration-style:solid}
 </style>
 </head>
 <body>
@@ -135,14 +136,14 @@ table.dt{font-size:15px;margin:0 0 8px}table.dt td,table.dt th{padding:6px 12px 
 <section class="slide sec" data-part="Intro">
 <p class="k">Cas pratique · Recherche dans la CVthèque</p>
 <h2>Recherche dans la CVthèque</h2>
-<p class="src">Dossier complet et liens : onglet Recherche.</p>
+<p class="src">Dossier complet et liens : <a href="recherche.html">onglet Recherche</a>.</p>
 </section>
 
 <section class="slide">
 <p class="k">Problématique</p>
 <h2>Pour une recherche donnée, comment mettre en tête de liste les profils que le recruteur aura vraiment envie de contacter ?</h2>
 
-<p class="src">Énoncé du cas pratique.</p>
+<p class="src"><a href="enonce.html">Énoncé du cas pratique</a>.</p>
 </section>
 
 <section class="slide">
@@ -165,14 +166,14 @@ table.dt{font-size:15px;margin:0 0 8px}table.dt td,table.dt th{padding:6px 12px 
 <p class="k">L’énoncé</p>
 <h2>Le cœur : l’ordre des profils</h2>
 <div class="vs arrow"><div class="no"><b>On part de</b><p>Une recherche : formulaire ou langage naturel.</p></div><span class="go">→</span><div class="yes"><b>On arrive à</b><p><strong>Classer</strong> pour mettre en tête ceux qu’on aura envie de contacter.</p></div></div>
-<p class="src">Énoncé du cas pratique.</p>
+<p class="src"><a href="enonce.html">Énoncé du cas pratique</a>.</p>
 </section>
 
 <section class="slide">
 <p class="k">Énoncé</p>
 <h2>Les contraintes posées</h2>
 <ul class="dense"><li>Plusieurs <strong>millions de profils</strong>, mis à jour en continu.</li><li>Réponse en <strong>quelques centaines de millisecondes</strong>.</li><li>Fort volume de recherches simultanées.</li><li>Un élément absent du référentiel <strong>n’est pas extrait</strong> du CV.</li><li>Données personnelles, <strong>RGPD</strong>.</li></ul>
-<p class="src">Énoncé du cas pratique.</p>
+<p class="src"><a href="enonce.html">Énoncé du cas pratique</a>.</p>
 </section>
 
 <section class="slide sec" data-part="État de l’art">
@@ -184,7 +185,7 @@ table.dt{font-size:15px;margin:0 0 8px}table.dt td,table.dt th{padding:6px 12px 
 <p class="k">Ce qui se fait aujourd’hui</p>
 <h2>Les moteurs de recommandation similaires travaillent en deux temps</h2>
 <div class="steps"><div><b>Récupérer</b>Filtres + mots + sens : quelques centaines de profils.</div><div><b>Classer</b>Un modèle appris sur les actions passées des recruteurs.</div></div><ul class="dense" style="margin-top:18px"><li>Un <strong>arbre boosté</strong> (LightGBM, XGBoost) : au niveau d’un réseau de neurones sur ce type de données, et plus rapide.</li><li>Les gros modèles ne servent qu’en petit, distillés.</li></ul>
-<p class="src">LinkedIn Recruiter (Geyik et al., KDD 2018) · Malt (blog tech) · Airbnb (Haldar et al., KDD 2019) · Booking (Bernardi et al., KDD 2019) · Qin et al., ICLR 2021.</p>
+<p class="src"><a href="https://arxiv.org/abs/1809.06481" target="_blank" rel="noopener">LinkedIn Recruiter (Geyik et al., KDD 2018)</a> · <a href="https://arxiv.org/abs/2409.12097" target="_blank" rel="noopener">Malt (Jouanneau et al. 2024)</a> · <a href="https://arxiv.org/abs/1810.09591" target="_blank" rel="noopener">Airbnb (Haldar et al., KDD 2019)</a> · <a href="https://doi.org/10.1145/3292500.3330744" target="_blank" rel="noopener">Booking (Bernardi et al., KDD 2019)</a> · <a href="https://research.google/pubs/are-neural-rankers-still-outperformed-by-gradient-boosted-decision-trees/" target="_blank" rel="noopener">Qin et al., ICLR 2021</a>.</p>
 </section>
 
 <section class="slide" data-add="P1">
@@ -192,7 +193,7 @@ table.dt{font-size:15px;margin:0 0 8px}table.dt td,table.dt th{padding:6px 12px 
 <h2>Une recherche trop stricte doit pouvoir être gérée</h2>
 <ul class="dense"><li>Quelques requêtes reformulées, une trentaine de profils réellement regardés.</li><li>Ils veulent des profils <strong>pertinents et frais</strong>, pas exhaustifs.</li><li>Trop de filtres → <strong>zéro résultat</strong>.</li></ul>
 <p class="voice"><b>Chez Hellowork</b>Sur les métiers en tension, peu de profils disponibles, même en élargissant les critères.</p>
-<p class="src">Russell-Rose & Chamberlain, ECIR 2016 · LinkedIn Engineering. · guides CVthèque Hellowork</p>
+<p class="src"><a href="https://repository.essex.ac.uk/21642/1/Russel-rose%2C%20Chamberlain%20-%202016%20-%20Real-world%20expertise%20retrieval%20The%20information%20seeking%20behaviour%20of%20recruitment%20professionals.pdf" target="_blank" rel="noopener">Russell-Rose & Chamberlain, ECIR 2016</a> · <a href="https://www.linkedin.com/blog/engineering/recommendations/ai-behind-linkedin-recruiter-search-and-recommendation-systems" target="_blank" rel="noopener">LinkedIn Engineering</a> · <a href="https://www.helloworkplace.fr/cvtheque-filtres-candidats/" target="_blank" rel="noopener">guides CVthèque Hellowork</a></p>
 </section>
 
 <section class="slide" data-add="P2,P3">
@@ -200,7 +201,7 @@ table.dt{font-size:15px;margin:0 0 8px}table.dt td,table.dt th{padding:6px 12px 
 <h2>Comprendre la requête : LLM et référentiels</h2>
 <ul class="dense"><li>Aujourd’hui : un <strong>petit LLM</strong> transforme le texte en filtres modifiables. Il peut ajouter de la <strong>latence</strong> ou <strong>mal interpréter</strong> un filtre (un souhait pris pour une obligation).</li><li>Le référentiel de compétences est <strong>incomplet ou pas à jour</strong> (nouvelles technologies, nouveaux métiers) : une compétence absente n’est pas extraite.</li><li>Beaucoup de compétences ne sont jamais écrites dans le CV.</li></ul>
 <p class="voice"><b>Chez Hellowork</b>Beaucoup de candidats ne mettent leur CV à jour qu’en recherche active.</p>
-<p class="src">LinkedIn, CIKM 2025 · ESCO, ROME 4.0. · guides CVthèque Hellowork</p>
+<p class="src"><a href="https://arxiv.org/abs/2509.09690" target="_blank" rel="noopener">LinkedIn, CIKM 2025</a> · <a href="https://esco.ec.europa.eu/en/about-esco/what-esco" target="_blank" rel="noopener">ESCO</a>, <a href="https://www.francetravail.org/opendata/repertoire-operationnel-des-meti.html?type=article" target="_blank" rel="noopener">ROME 4.0</a> · <a href="https://www.helloworkplace.fr/cvtheque-competences-rares/" target="_blank" rel="noopener">guides CVthèque Hellowork</a></p>
 </section>
 
 <section class="slide" data-add="P4">
@@ -208,14 +209,14 @@ table.dt{font-size:15px;margin:0 0 8px}table.dt td,table.dt th{padding:6px 12px 
 <h2>Chercher sur les mots seuls, ou sur le sens des phrases ?</h2>
 <ul class="dense"><li>Les mots (BM25) gagnent sur les termes rares : « DEAS », « Node.js ».</li><li>Le sens (embeddings) gagne sur les reformulations : « dev front » ≈ « intégrateur React ».</li><li>Les combiner n’apporte pas toujours : <strong>à mesurer</strong>.</li></ul>
 <p class="voice"><b>Chez Hellowork</b>Des candidats trouvent les recherches « parfois à côté » de ce qu’ils cherchent.</p>
-<p class="src">BGE-M3 2024 · Sciavolino et al., EMNLP 2021. · avis Trustpilot</p>
+<p class="src"><a href="https://arxiv.org/abs/2402.03216" target="_blank" rel="noopener">BGE-M3 2024</a> · <a href="https://arxiv.org/abs/2109.08535" target="_blank" rel="noopener">Sciavolino et al., EMNLP 2021</a> · <a href="https://fr.trustpilot.com/review/hellowork.com" target="_blank" rel="noopener">avis Trustpilot</a></p>
 </section>
 
 <section class="slide" data-add="P5">
 <p class="k">Le label</p>
 <h2>Ce qu’on apprend compte plus que le modèle</h2>
 <div class="steps"><div><b>Bien</b>Le recruteur a contacté.</div><div><b>Mieux</b>Contacté <strong>et le candidat a répondu</strong>.</div><div><b>Encore mieux</b>Contacté, a répondu <strong>et a eu le poste</strong>.</div></div><p>Le modèle doit apprendre sur ce qui compte vraiment : un contact qui aboutit. Chez Hellowork, réponse et embauche ne sont <strong>pas encore collectées</strong> : il faut prévoir leur collecte.</p>
-<p class="src">Ramanath et al., CIKM 2018 (LinkedIn).</p>
+<p class="src"><a href="https://arxiv.org/abs/1809.06473" target="_blank" rel="noopener">Ramanath et al., CIKM 2018 (LinkedIn)</a>.</p>
 </section>
 
 <section class="slide" data-add="P6">
@@ -223,14 +224,14 @@ table.dt{font-size:15px;margin:0 0 8px}table.dt td,table.dt th{padding:6px 12px 
 <h2>Un bon profil qui ne répond pas est un mauvais résultat</h2>
 <ul class="dense"><li>Une grande part des candidats contactés ne répond pas ; la disponibilité déclarée se périme.</li><li>Les profils en haut de liste sont sollicités <strong>par tous les recruteurs</strong> : plus ils sont sollicités, moins ils répondent.</li></ul>
 <p class="voice"><b>Chez Hellowork</b><strong>Pas de retour</strong> après un contact : la plainte n° 1 des candidats. Sollicitations hors de leur domaine. Côté recruteurs : les profils rares ne répondent pas ou sont déjà en poste.</p>
-<p class="src">Horton, Management Science 2019 · Horton, Vasserman, Watt 2024. · Trustpilot, 4,3/5 sur 618 avis, échantillon lu en déc. 2026 · guides CVthèque Hellowork</p>
+<p class="src"><a href="http://john-joseph-horton.com/papers/scs.pdf" target="_blank" rel="noopener">Horton, Management Science 2019</a> · <a href="https://www.mitchellwatt.com/files/congestion.pdf" target="_blank" rel="noopener">Horton, Vasserman, Watt 2024</a> · <a href="https://fr.trustpilot.com/review/hellowork.com" target="_blank" rel="noopener">Trustpilot, 4,3/5 sur 618 avis</a>, échantillon lu en déc. 2026 · <a href="https://www.helloworkplace.fr/ghosting-malentendu-candidats-recruteurs/" target="_blank" rel="noopener">guides CVthèque Hellowork</a></p>
 </section>
 
 <section class="slide" data-add="P7">
 <p class="k">Les logs</p>
 <h2>Les traces des recruteurs sont biaisées</h2>
 <ul class="dense"><li><strong>Position</strong> : on contacte ce qui est en haut parce que c’est en haut.</li><li><strong>Nouveaux profils</strong> : sans historique, le modèle les sous-classe.</li><li>Un profil non contacté n’est pas un mauvais profil : il n’a peut-être jamais été vu.</li></ul>
-<p class="src">Joachims et al., SIGIR 2005 · Haldar et al. 2020 (Airbnb).</p>
+<p class="src"><a href="https://www.cs.cornell.edu/people/tj/publications/joachims_etal_05a.pdf" target="_blank" rel="noopener">Joachims et al., SIGIR 2005</a> · <a href="https://arxiv.org/abs/2002.05515" target="_blank" rel="noopener">Haldar et al. 2020 (Airbnb)</a>.</p>
 </section>
 
 <section class="slide sec" data-part="Évaluation et risques">
@@ -242,21 +243,21 @@ table.dt{font-size:15px;margin:0 0 8px}table.dt td,table.dt th{padding:6px 12px 
 <p class="k">Hors ligne</p>
 <h2>Le hors-ligne ne prédit pas le gain réel</h2>
 <ul class="dense"><li>Un modèle meilleur hors ligne n’est pas forcément meilleur en ligne.</li><li>Le hors-ligne sert de <strong>contrôle de santé</strong>, pas de verdict.</li></ul>
-<p class="src">Bernardi et al., KDD 2019 (Booking).</p>
+<p class="src"><a href="https://doi.org/10.1145/3292500.3330744" target="_blank" rel="noopener">Bernardi et al., KDD 2019 (Booking)</a>.</p>
 </section>
 
 <section class="slide" data-add="P9">
 <p class="k">En ligne</p>
 <h2>Un A/B par recruteur est biaisé</h2>
 <ul class="dense"><li>Les deux groupes se disputent <strong>les mêmes candidats</strong> : le gain mesuré est faux.</li><li>Mieux : randomiser par marché (métier × zone), et commencer par l’<strong>interleaving</strong>.</li></ul>
-<p class="src">Chapelle et al., TOIS 2012 · Holtz et al., Management Science 2025.</p>
+<p class="src"><a href="https://www.cs.cornell.edu/people/tj/publications/chapelle_etal_12a.pdf" target="_blank" rel="noopener">Chapelle et al., TOIS 2012</a> · <a href="https://arxiv.org/abs/2004.12489" target="_blank" rel="noopener">Holtz et al., Management Science 2025</a>.</p>
 </section>
 
 <section class="slide" data-add="P10">
 <p class="k">Équité et droit</p>
 <h2>Ce qui nous concerne</h2>
 <ul class="dense"><li>Les contacts passés portent les <strong>biais des recruteurs</strong> : un modèle appris dessus les reproduit.</li><li>Trier des CV est un usage <strong>à haut risque</strong> pour la réglementation européenne : mesurer les biais, documenter, un humain décide.</li><li>RGPD : supprimer un profil, c’est aussi le supprimer des index et de l’entraînement.</li></ul>
-<p class="src">Hangartner et al., Nature 2021 · AI Act · CNIL.</p>
+<p class="src"><a href="https://www.nature.com/articles/s41586-020-03136-0" target="_blank" rel="noopener">Hangartner et al., Nature 2021</a> · <a href="https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai" target="_blank" rel="noopener">AI Act</a> · <a href="https://www.cnil.fr/sites/cnil/files/atoms/files/guide_referentiel_recrutement.pdf" target="_blank" rel="noopener">CNIL</a>.</p>
 </section>
 
 <section class="slide sec" data-part="Solution">
@@ -291,7 +292,7 @@ table.dt{font-size:15px;margin:0 0 8px}table.dt td,table.dt th{padding:6px 12px 
 <tr><td>5 · Apprendre</td><td>tracking, en cours</td><td>+ rang, réponse, embauche</td></tr>
 </table>
 <p><strong>Ajouts</strong> : modèle d’embeddings (API d’inférence ES) pour le sens ; entraînement XGBoost hors ligne.<br><strong>Hypothèses</strong> : référentiel copié dans l’index ES ; licence ES avec Learning To Rank, sinon petit service de scoring.</p>
-<p class="src">Stack présentée par Hellowork · Elastic, docs « RRF retriever » et « Learning To Rank » (modèles d’arbres boostés, import via Eland).</p>
+<p class="src">Stack présentée par Hellowork · Elastic, docs <a href="https://www.elastic.co/docs/reference/elasticsearch/rest-apis/retrievers/rrf-retriever" target="_blank" rel="noopener">« RRF retriever »</a> et <a href="https://www.elastic.co/docs/solutions/search/ranking/learning-to-rank-ltr" target="_blank" rel="noopener">« Learning To Rank »</a> (modèles d’arbres boostés, import via Eland).</p>
 </section>
 
 <section class="slide">
@@ -302,7 +303,7 @@ table.dt{font-size:15px;margin:0 0 8px}table.dt td,table.dt th{padding:6px 12px 
 <tr><td><strong>Les référentiels</strong></td><td>Hellowork + ROME, RNCP, FINESS.</td></tr>
 <tr><td><strong>Les traces</strong></td><td>Recruteurs : affiché, consulté, contacté. Candidats : candidatures, connexions.</td></tr>
 </table>
-<p class="src">Énoncé, « Données disponibles et contraintes ».</p>
+<p class="src"><a href="enonce.html">Énoncé</a>, « Données disponibles et contraintes ».</p>
 </section>
 
 <section class="slide solx" data-arch="rec,q" data-solve="P2">
@@ -315,7 +316,7 @@ table.dt{font-size:15px;margin:0 0 8px}table.dt td,table.dt th{padding:6px 12px 
 <span class="t">⏱</span><div><p><strong>Latence</strong> : petit modèle dédié, cache des requêtes fréquentes, délai max ~1 s, sinon repli sur la recherche par mots.</p></div>
 </div>
 <div class="fil one"><div><b>Exemple · aide-soignante</b>« Aide-soignante de nuit, EHPAD près de Bordeaux, idéalement soins palliatifs »<br>→ Filtres durs : aide-soignant, <strong>DEAS</strong>, Bordeaux 30 km, nuit.<br>→ Souhait (« idéalement ») : soins palliatifs. Sans cette expérience, la candidate reste dans la liste, juste plus bas.</div></div>
-<p class="src">helloworkplace.fr (déc. 2025, août 2026) · Liu et al., CIKM 2025 (LinkedIn).</p>
+<p class="src"><a href="https://www.helloworkplace.fr/cvtheque-ia-collegue/" target="_blank" rel="noopener">helloworkplace.fr (déc. 2025</a>, <a href="https://www.helloworkplace.fr/ia-hellowork-livre-blanc/" target="_blank" rel="noopener">août 2026)</a> · <a href="https://arxiv.org/abs/2509.09690" target="_blank" rel="noopener">Liu et al., CIKM 2025 (LinkedIn)</a>.</p>
 </div>
 <div class="arch"></div>
 </section>
@@ -329,7 +330,7 @@ table.dt{font-size:15px;margin:0 0 8px}table.dt td,table.dt th{padding:6px 12px 
 <span class="t">+</span><div><p><strong>Par l’employeur</strong> : « Résidence Les Jardins » → registre FINESS → EHPAD.</p></div>
 </div>
 <div class="fil one"><div><b>Exemple · développeur web</b>60 % de la promo déclarent Node.js : un diplômé qui ne l’écrit pas remonte aussi, avec un poids plus faible.</div></div>
-<p class="src">RNCP (France Compétences) · FINESS · ROME 4.0, en licence ouverte.</p>
+<p class="src"><a href="https://www.francecompetences.fr/recherche/rncp/40692/" target="_blank" rel="noopener">RNCP (France Compétences)</a> · <a href="https://www.data.gouv.fr/datasets/finess-structures-1/" target="_blank" rel="noopener">FINESS</a> · <a href="https://www.data.gouv.fr/dataservices/api-repertoire-operationnel-des-metiers-et-des-emplois-rome-4-0" target="_blank" rel="noopener">ROME 4.0</a>, en licence ouverte.</p>
 </div>
 <div class="arch"></div>
 </section>
@@ -343,7 +344,7 @@ table.dt{font-size:15px;margin:0 0 8px}table.dt td,table.dt th{padding:6px 12px 
 <span class="t">P4</span><div><p><strong>Mots</strong> (BM25) + <strong>sens</strong> (vecteurs), fusionnés par RRF :</p><div class="mx"><math display="block"><mtext>score</mtext><mo>(</mo><mi>d</mi><mo>)</mo><mo>=</mo><munder><mo>∑</mo><mrow><mi>k</mi></mrow></munder><mfrac><mrow><mn>1</mn></mrow><mrow><mn>60</mn><mo>+</mo><msub><mrow><mtext>rang</mtext></mrow><mrow><mi>k</mi></mrow></msub><mo>(</mo><mi>d</mi><mo>)</mo></mrow></mfrac></math></div></div>
 </div>
 <div class="fil one"><div><b>Exemple · développeur web</b>32 km, 6 ans d’expérience : visible, juste plus bas. « Node.js » trouvé par les mots, « dev JavaScript full-stack » par le sens.</div></div>
-<p class="src">Robertson (BM25) · Cormack et al., SIGIR 2009 (RRF) · BGE-M3 2024.</p>
+<p class="src"><a href="https://doi.org/10.1561/1500000019" target="_blank" rel="noopener">Robertson (BM25)</a> · <a href="https://cormack.uwaterloo.ca/cormacksigir09-rrf.pdf" target="_blank" rel="noopener">Cormack et al., SIGIR 2009 (RRF)</a> · <a href="https://arxiv.org/abs/2402.03216" target="_blank" rel="noopener">BGE-M3 2024</a>.</p>
 </div>
 <div class="arch"></div>
 </section>
@@ -358,7 +359,7 @@ table.dt{font-size:15px;margin:0 0 8px}table.dt td,table.dt th{padding:6px 12px 
 <span class="t">P7</span><div><p>Profil nouveau : valeurs empruntées aux profils proches.</p></div>
 </div>
 <div class="fil one"><div><b>Exemple · aide-soignante</b>Deux aides-soignantes équivalentes : celle qui a postulé cette semaine passe devant celle inactive depuis huit mois.</div></div>
-<p class="src">Burges 2010 (LambdaMART) · Chen & Guestrin, KDD 2016 (XGBoost) · Elastic, Learning To Rank.</p>
+<p class="src"><a href="https://www.microsoft.com/en-us/research/publication/from-ranknet-to-lambdarank-to-lambdamart-an-overview/" target="_blank" rel="noopener">Burges 2010 (LambdaMART)</a> · <a href="https://arxiv.org/abs/1603.02754" target="_blank" rel="noopener">Chen & Guestrin, KDD 2016 (XGBoost)</a> · <a href="https://www.elastic.co/docs/solutions/search/ranking/learning-to-rank-ltr" target="_blank" rel="noopener">Elastic, Learning To Rank</a>.</p>
 </div>
 <div class="arch"></div>
 </section>
@@ -372,7 +373,7 @@ table.dt{font-size:15px;margin:0 0 8px}table.dt td,table.dt th{padding:6px 12px 
 <span class="t">+</span><div><p>Pas dix profils identiques en tête.</p><p><strong>Profils équivalents : ordre varié entre recruteurs</strong>, pour répartir les sollicitations.</p></div>
 </div>
 <div class="fil one"><div><b>Exemple · développeur web</b>✓ React · 4 ans · « Développeur front, 2020-2024 »<br>✓ Node.js · cité dans 2 expériences<br>~ 22 km · ~ 6 ans d’expérience (souhait : 3 à 5)</div></div>
-<p class="src">Bansal et al., CHI 2021 · Carbonell & Goldstein, SIGIR 1998.</p>
+<p class="src"><a href="https://arxiv.org/abs/2006.14779" target="_blank" rel="noopener">Bansal et al., CHI 2021</a> · <a href="https://www.cs.cmu.edu/~jgc/publication/MMR_DiversityBased_Reranking_SIGIR_1998.pdf" target="_blank" rel="noopener">Carbonell & Goldstein, SIGIR 1998</a>.</p>
 </div>
 <div class="arch"></div>
 </section>
@@ -386,7 +387,7 @@ table.dt{font-size:15px;margin:0 0 8px}table.dt td,table.dt th{padding:6px 12px 
 <span class="t">P7</span><div><p>Biais de position : un exemple en bas de liste compte <strong>plus</strong> :</p><div class="mx"><math display="block"><msub><mrow><mi>w</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>p</mi><mo>(</mo><msub><mrow><mtext>rang</mtext></mrow><mrow><mi>i</mi></mrow></msub><mo>)</mo></mrow></mfrac></math></div></div>
 </div>
 <div class="fil one"><div><b>Exemple · aide-soignante</b>Contactée lundi, répond jeudi, embauchée : note 5.</div></div>
-<p class="src">Joachims et al., WSDM 2017 · Agarwal et al., WSDM 2019.</p>
+<p class="src"><a href="https://www.cs.cornell.edu/~tj/publications/joachims_etal_17a.pdf" target="_blank" rel="noopener">Joachims et al., WSDM 2017</a> · <a href="https://arxiv.org/abs/1812.05161" target="_blank" rel="noopener">Agarwal et al., WSDM 2019</a>.</p>
 </div>
 <div class="arch"></div>
 </section>
@@ -412,7 +413,7 @@ table.dt{font-size:15px;margin:0 0 8px}table.dt td,table.dt th{padding:6px 12px 
 <span class="t">P8</span><div><p><strong>Hors ligne</strong> : les bonnes notes en haut ?</p><div class="mx"><math display="block"><mtext>NDCG@30</mtext><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mtext>IDCG</mtext></mrow></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mn>30</mn></munderover><mfrac><mrow><msup><mrow><mn>2</mn></mrow><mrow><msub><mrow><mi>y</mi></mrow><mrow><mi>i</mi></mrow></msub></mrow></msup><mo>−</mo><mn>1</mn></mrow><mrow><msub><mrow><mi>log</mi></mrow><mrow><mn>2</mn></mrow></msub><mo>(</mo><mi>i</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></mfrac></math></div></div>
 <span class="t">P9</span><div><p><strong>En ligne</strong> : interleaving, puis A/B <strong>par marché</strong> :</p><div class="mx"><math display="block"><mi>n</mi><mo>≈</mo><mfrac><mrow><mn>16</mn><msup><mrow><mi>σ</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><msup><mrow><mi>Δ</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></mfrac><mtext>&#160;&#160;profils par bras</mtext></math></div></div>
 </div>
-<p class="src">Järvelin & Kekäläinen 2002 · Chapelle et al., TOIS 2012 · Kohavi et al. 2009.</p>
+<p class="src"><a href="https://doi.org/10.1145/582415.582418" target="_blank" rel="noopener">Järvelin & Kekäläinen 2002</a> · <a href="https://www.cs.cornell.edu/people/tj/publications/chapelle_etal_12a.pdf" target="_blank" rel="noopener">Chapelle et al., TOIS 2012</a> · <a href="https://ai.stanford.edu/~ronnyk/2009controlledExperimentsOnTheWebSurvey.pdf" target="_blank" rel="noopener">Kohavi et al. 2009</a>.</p>
 </div>
 <div class="arch"></div>
 </section>
@@ -425,7 +426,7 @@ table.dt{font-size:15px;margin:0 0 8px}table.dt td,table.dt th{padding:6px 12px 
 <span class="t">P10</span><div><p><strong>Ni nom, ni prénom, ni photo, ni âge</strong> pour le modèle, même dans le texte du CV.</p><p><strong>Test du prénom</strong>, en interne sur des copies : on change le prénom, le rang ne bouge pas.</p><p><strong>Exposition</strong> proportionnelle à la pertinence.</p></div>
 <span class="t">→</span><div><p>RGPD : suppression propagée. AI Act : biais documentés, le recruteur décide.</p></div>
 </div>
-<p class="src">Singh & Joachims, KDD 2018 · AI Act art. 10 et 14.</p>
+<p class="src"><a href="https://arxiv.org/abs/1802.07281" target="_blank" rel="noopener">Singh & Joachims, KDD 2018</a> · <a href="https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai" target="_blank" rel="noopener">AI Act art. 10 et 14</a>.</p>
 </div>
 <div class="arch"></div>
 </section>
@@ -441,7 +442,7 @@ table.dt{font-size:15px;margin:0 0 8px}table.dt td,table.dt th{padding:6px 12px 
 <span class="t">4</span><div><p>Afficher : top 30 et critères appariés.</p></div>
 <span class="t">5</span><div><p>Apprendre : notes 0 à 5, corrigées de la position.</p></div>
 </div>
-<p class="src">Sources détaillées : onglet Recherche.</p>
+<p class="src">Sources détaillées : <a href="recherche.html">onglet Recherche</a>.</p>
 </div>
 <div class="arch"></div>
 </section>
@@ -473,7 +474,7 @@ table.dt{font-size:15px;margin:0 0 8px}table.dt td,table.dt th{padding:6px 12px 
 <div><b>20 min · Construction</b>Préciser la solution : les modèles (LLM de requête, BM25 + vecteurs, XGBoost LambdaMART), les métriques (NDCG@30, contact + réponse) et comment les blocs de l’architecture s’enchaînent.</div>
 <div><b>30 min · Restitution</b>Le site et cette présentation.</div>
 </div>
-<p class="src">Outil : Claude (Anthropic), en mode multi-agents pour la recherche. Sources détaillées : onglet Recherche.</p>
+<p class="src">Outil : Claude (Anthropic), en mode multi-agents pour la recherche. Sources détaillées : <a href="recherche.html">onglet Recherche</a>.</p>
 </section>
 
 <section class="slide sec">
