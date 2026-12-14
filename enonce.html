@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Énoncé – Recherche dans la CVthèque</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="top"><a href="index.html">Présentation</a><a href="recherche.html">Recherche</a><a href="enonce.html" aria-current="page">Énoncé</a></nav>
+<main>
+
+<p class="eyebrow">Énoncé du cas pratique · Stage Data Scientist</p>
+<h1>Cas pratique – Recherche dans la CVthèque</h1>
+
+<h2>Objectif de l’exercice</h2>
+<p>Réfléchir à la façon d’obtenir les meilleurs résultats possibles dans la recherche de candidats de la CVthèque, et présenter son cadrage lors d’un débrief. Il ne s’agit pas d’un test technique : aucun code n’est attendu.</p>
+<p>Ce qui compte : la façon de cadrer un problème réel, les données mobilisées, les méthodes choisies, et le regard critique sur ses propres propositions. Il n’y a pas de bonne réponse unique.</p>
+
+<h2>La CVthèque en bref</h2>
+<p>La CVthèque est l’outil que les recruteurs utilisent pour aller chercher eux-mêmes des candidats dans une base de plusieurs millions de profils. Leur objectif : trouver rapidement les bons profils, puis les contacter.</p>
+<p>Le recruteur peut chercher de deux façons :</p>
+<ul>
+  <li><strong>par formulaire</strong> : un métier et/ou des mots-clés, une localisation et un rayon, et des filtres (niveau d’expérience, niveau de qualification, type de contrat…) ;</li>
+  <li><strong>en langage naturel</strong> : il décrit son besoin en quelques phrases, par exemple « je cherche un comptable avec 5 ans d’expérience, à l’aise avec SAP, près de Nantes ».</li>
+</ul>
+<p>Il obtient une liste de profils classés. Il peut alors consulter un profil, le contacter, l’enregistrer, ou affiner sa recherche.</p>
+<p class="question">Pour une recherche donnée, comment présenter en tête de liste les profils que le recruteur aura vraiment envie de contacter ?</p>
+
+<h2>Données disponibles et contraintes</h2>
+<h3>Les profils des candidats</h3>
+<ul>
+  <li>les CV, en texte brut et sous forme structurée : poste recherché, expériences (intitulé, entreprise, dates, description), formations, compétences, langues et certifications. L’extraction structurée s’appuie sur le référentiel : un élément qui n’y figure pas ne sera pas extrait ;</li>
+  <li>les informations déclaratives : poste, compétences, localisation, mobilité, disponibilité, type de contrat souhaité ;</li>
+  <li>la date de création et de dernière mise à jour du profil ;</li>
+  <li>l’historique daté des actions du candidat (candidatures, réactions aux offres recommandées par e-mail ou notification…).</li>
+</ul>
+<h3>Un référentiel</h3>
+<ul>
+  <li>des métiers et des compétences normalisés, avec des liens entre eux (compétences associées à un métier, compétences parentes…) ;</li>
+  <li>pour chaque concept, un libellé principal (prefLabel) et des libellés alternatifs (altLabel) : par exemple « Développeur web » a pour altLabels « Développeur angular », « Développeur multimédia », « Ingénieur développeur web », « Programmeur web », « Web developer » et « Web développeur ».</li>
+</ul>
+<h3>L’historique d’usage</h3>
+<ul>
+  <li>les recherches effectuées par les recruteurs ;</li>
+  <li>les profils affichés, consultés et contactés à la suite de chaque recherche ;</li>
+  <li>les offres d’emploi publiées par les recruteurs.</li>
+</ul>
+<h3>Les contraintes</h3>
+<ul>
+  <li>plusieurs millions de profils, mis à jour en continu ;</li>
+  <li>un temps de réponse de l’ordre de quelques centaines de millisecondes ;</li>
+  <li>un fort volume de recherches simultanées ;</li>
+  <li>des données personnelles, soumises au RGPD.</li>
+</ul>
+
+<h2>Ce qui est attendu</h2>
+<p>Proposer <strong>l’approche</strong> qui permettrait d’obtenir les meilleurs résultats de recherche, avec des choix concrets et justifiés plutôt qu’un panorama des méthodes existantes.</p>
+<div class="box">
+  <p><strong>Deux recherches fil rouge</strong>, à illustrer à chaque étape :</p>
+  <ul style="margin-bottom:0">
+    <li><strong>Formulaire</strong> : métier « Développeur web », compétences « React » et « Node.js », Rennes dans un rayon de 30 km, 3 à 5 ans d’expérience, CDI.</li>
+    <li><strong>Langage naturel</strong> : « Je cherche une aide-soignante disponible rapidement pour travailler de nuit dans un EHPAD près de Bordeaux, idéalement avec une expérience en soins palliatifs et la prise en charge de personnes atteintes d’Alzheimer. »</li>
+  </ul>
+</div>
+<ol>
+  <li><strong>Les données exploitées</strong> : lesquelles, pourquoi, comment les préparer.</li>
+  <li><strong>Les méthodes envisagées</strong> : modèles ou techniques retenus, et pourquoi.</li>
+  <li><strong>Les étapes détaillées</strong> : de l’exploration à la mise en production.</li>
+  <li><strong>Les points d’attention ML/DS</strong> : biais, pièges, risques.</li>
+  <li><strong>L’évaluation</strong> : avant et après la mise en ligne.</li>
+  <li><strong>Les forces et les faiblesses</strong> de l’approche.</li>
+</ol>
+
+<h2>Format</h2>
+<p>Environ 2 heures suggérées (être transparent si plus). Format libre, outils libres (IA comprise) à condition de pouvoir défendre chaque choix. Débrief d’une heure en visio avec deux Data Scientists : 15 minutes de présentation, puis discussion.</p>
+
+</main>
+</body>
+</html>

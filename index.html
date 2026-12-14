@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Présentation – Recherche dans la CVthèque</title>
+<link rel="stylesheet" href="style.css">
+<style>
+html,body{height:100%}
+body{display:flex;flex-direction:column;background:#faf9fd}
+.deck{flex:1;display:flex;align-items:center;justify-content:center;padding:6px 4px}
+.frame{width:min(100%,calc((100vh - 100px)*32/15));aspect-ratio:32/15;display:grid;grid-template-columns:224px 1fr;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 30px rgba(75,31,184,.08);overflow:hidden}
+/* boîte à problèmes */
+.pbox{background:#f6f4fb;border-right:1px solid var(--line);padding:16px 12px;display:flex;flex-direction:column;min-height:0}
+.pbox h4{margin:0 0 2px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.pbox .cnt{font-size:12px;color:var(--muted);margin:0 0 10px}
+.pbox ol{list-style:none;margin:0;padding:0;overflow:auto;flex:1}
+.pbox li{display:flex;gap:6px;align-items:flex-start;font-size:12px;line-height:1.3;margin:0 0 5px;padding:3px 6px;border-radius:6px;color:#333;transition:background .3s}
+.pbox li .id{flex:none;font-weight:700;color:var(--accent);min-width:24px}
+.pbox li.new{background:#ffe9da;color:#000;animation:pop .5s}
+.pbox li.new .id{color:#c2410c}
+.pbox li.solved{color:#8a8a8a;text-decoration:line-through}
+.pbox li.solved .id{color:var(--ok)}
+.pbox li.solved .id::before{content:"✓ "}
+.pbox li.justsolved{background:#dff3e8;color:#1f7a4d;text-decoration:none}
+.pbox li.cat{display:block;margin:8px 0 3px;padding:0;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#7a72a0;background:none;animation:none}
+.pbox .empty{font-size:12px;color:var(--muted);font-style:italic}
+@keyframes pop{0%{transform:translateX(-8px);opacity:0}100%{transform:none;opacity:1}}
+/* diapos */
+.stage{position:relative;min-width:0;display:flex}
+.slide{display:none;flex:1;flex-direction:column;justify-content:center;padding:30px 40px 46px;position:relative;min-width:0}
+.slide.on{display:flex}
+.slide .k{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.slide h2{border:0;margin:0 0 20px;padding:0;font-size:31px;line-height:1.18}
+.slide p,.slide li{font-size:19px;line-height:1.42}
+.slide ul,.slide ol{padding-left:24px;margin-bottom:8px}
+.slide li{margin-bottom:9px}
+.slide .src{position:absolute;left:40px;right:40px;bottom:14px;margin:0;font-size:12px;line-height:1.35;color:#8a8a8a}
+.slide.sec{background:linear-gradient(135deg,#4b1fb8,#6a4ce2);color:#fff}
+.slide.sec h2{font-size:42px}
+.slide.sec .k,.slide.sec p{color:#e8e1fb}
+.slide.sec .src{color:#cfc4f5}
+.slide .big{font-size:72px;font-weight:800;color:var(--accent);line-height:1;margin:0 0 10px}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-bottom:10px}
+.row.two{grid-template-columns:1fr 1fr}.row.four{grid-template-columns:repeat(4,1fr)}
+.row .n{font-size:38px;font-weight:800;color:var(--accent);line-height:1.05}
+.row p{font-size:15.5px;color:var(--muted);margin-top:6px;line-height:1.35}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.vs div{border-radius:10px;padding:18px 22px}
+.vs .no{background:#f3f3f3}.vs .yes{background:var(--soft)}
+.vs b{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+.vs .no b{color:var(--muted)}.vs .yes b{color:var(--accent)}
+.vs p{font-size:17px;margin:0}
+.steps{display:flex;gap:12px;align-items:stretch;margin-bottom:12px}
+.steps div{flex:1;background:var(--soft);border-radius:10px;padding:14px 16px;font-size:16px;line-height:1.35}
+.steps div b{display:block;color:var(--accent);font-size:14px;margin-bottom:4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 22px}
+.grid div{font-size:15px;line-height:1.35;border-left:3px solid var(--accent);padding:2px 0 2px 10px}
+.grid div b{display:block;font-size:15.5px}
+.dense li{font-size:16.5px;margin-bottom:6px}
+.note{font-size:16px!important;color:var(--muted)}
+.sol{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;align-items:baseline}
+.sol .t{font-weight:700;color:var(--ok);font-size:14px;white-space:nowrap}
+.sol p{margin:0 0 3px;font-size:16.5px}
+/* architecture */
+.slide.solx.on{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:26px;justify-content:stretch;align-items:stretch;padding-bottom:30px}
+.solx .txt{display:flex;flex-direction:column;justify-content:center;min-width:0}
+.solx h2{font-size:26px;margin-bottom:12px}
+.solx .sol{gap:5px 12px;margin-bottom:8px}
+.solx .sol p{font-size:15px;line-height:1.38}
+.solx .src{position:static;margin-top:10px}
+.fx{font-family:ui-monospace,Consolas,monospace;font-size:13.5px;background:#f6f4fb;border-left:3px solid #6a4ce2;border-radius:4px;padding:6px 10px;margin:2px 0 4px;color:#222;white-space:pre-wrap}
+.solx table{font-size:13.5px;margin:2px 0 6px}.solx td,.solx th{padding:3px 8px 3px 0}
+.arch{display:flex;align-items:center;justify-content:center;min-height:0;height:100%}
+.arch svg{height:100%;width:auto;max-width:560px;display:block}
+.arch .b rect{fill:#f5f2fc;stroke:#6a4ce2;stroke-width:1.5}
+.arch .b .tt{font-weight:700;font-size:17px;fill:#4b1fb8}
+.arch .b .d{font-size:15px;fill:#222}
+.arch .b .m{font-family:ui-monospace,Consolas,monospace;font-size:11.5px;fill:#222}
+.arch .b.lane rect{fill:#eef7f2;stroke:#1f7a4d}.arch .b.lane .tt{fill:#1f7a4d}
+.arch .b.tr rect{fill:#fff;stroke:#8a83a8;stroke-dasharray:5 4}.arch .b.tr .tt{fill:#5a5378}
+.arch .b.new rect{fill:#ffe9da;stroke:#f47230;stroke-width:2.5;stroke-dasharray:none}
+.arch .b.new .tt{fill:#c2410c}
+.arch .b.new{animation:pop .6s}
+.arch .ar{stroke:#4b1fb8;stroke-width:3;fill:none}
+.arch .al{font-size:11px;fill:#1f7a4d}
+.toc{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;padding:6px 8px 0;font-size:12px}
+.toc button{border:0;background:none;font:inherit;color:#8a8a8a;padding:3px 9px;border-radius:12px;cursor:pointer}
+.toc button:hover{color:var(--accent)}
+.toc button.done{color:#5a5378}
+.toc button.cur{background:var(--accent);color:#fff;font-weight:600}
+.voice{margin-top:14px;border-left:4px solid var(--accent);background:var(--soft);border-radius:0 8px 8px 0;padding:10px 16px;font-size:16px}
+.voice b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:3px}
+.pstep{display:flex;align-items:center;justify-content:center;gap:10px;padding:5px 0 2px;font-size:11.5px;color:#8a8a8a}
+.pstep .bar{display:block!important;padding:0!important;margin:0!important;width:220px;height:5px!important;flex:none;border-radius:3px;background:#ece9f5;overflow:hidden}
+.pstep .bar span{display:block;height:5px;background:var(--accent);border-radius:3px;transition:width .25s}
+.pnum{position:absolute;right:16px;bottom:12px;font-size:12px;color:#9a9a9a;z-index:2}
+.fil{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.fil div{background:#fff7f0;border-left:3px solid #f47230;border-radius:4px;padding:5px 10px;font-size:13.5px;line-height:1.35}
+.fil b{display:block;color:#c2410c;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase}
+table.dt{font-size:15px;margin:0 0 8px}table.dt td,table.dt th{padding:6px 12px 6px 0}
+.pbcall{margin-top:14px;display:flex;flex-direction:column;gap:6px}
+.pbcall div{border-left:4px solid #f47230;background:#fff4ec;border-radius:4px;padding:7px 12px;font-size:15px}
+.pbcall b{color:#c2410c;margin-right:8px}
+.mx{background:#f6f4fb;border-left:3px solid #6a4ce2;border-radius:4px;padding:4px 12px;margin:4px 0 6px;overflow-x:auto}
+.mx math{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",serif;font-size:20px}
+.pbok{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 10px}
+.pbok div{border-left:4px solid #1f7a4d;background:#e8f6ee;border-radius:4px;padding:4px 10px;font-size:13.5px}
+.pbok b{color:#1f7a4d;margin-right:6px}
+.arch .al2{font-size:14px;fill:#4b1fb8;font-style:italic;font-weight:600}
+.vs.arrow{grid-template-columns:1fr auto 1fr;align-items:center}
+.vs .go{font-size:44px;color:var(--accent);font-weight:700}
+.fil.one{grid-template-columns:1fr}
+.fil.one div{font-size:14px}
+.pbok{margin:8px 0 0}
+.bar{display:flex;justify-content:center;align-items:center;gap:16px;padding:0 0 14px;font-size:14px;color:var(--muted)}
+.bar button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 14px;font:inherit;cursor:pointer}
+.bar button:hover{border-color:var(--accent);color:var(--accent)}
+.prog{position:fixed;left:0;top:0;height:3px;background:var(--accent);transition:width .2s;z-index:9}
+@media (max-width:860px){.frame{aspect-ratio:auto;grid-template-columns:1fr}.pbox{max-height:170px;border-right:0;border-bottom:1px solid var(--line)}.slide{padding:26px 22px 60px}.slide h2{font-size:24px}.slide p,.slide li{font-size:16px}.row,.row.two,.row.four,.vs,.grid{grid-template-columns:1fr}.steps{flex-direction:column}.slide .big{font-size:48px}.slide .src{left:22px;right:22px}}
+@media print{nav.top,.bar,.prog{display:none}}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<nav class="top"><a href="index.html" aria-current="page">Présentation</a><a href="recherche.html">Recherche</a><a href="enonce.html">Énoncé</a></nav>
+
+<div class="toc" id="toc"></div>
+<div class="pstep" id="pstep"><span id="plab"></span><div class="bar"><span id="pfill"></span></div></div>
+<div class="deck" id="deck"><div class="frame">
+<aside class="pbox" aria-live="polite"><p class="cnt" id="pbcnt" hidden></p><ol id="pblist"></ol></aside>
+<div class="stage" id="stage"><span class="pnum" id="pnum"></span>
+
+<!-- ============ OUVERTURE ============ -->
+<section class="slide sec" data-part="Intro">
+<p class="k">Cas pratique · Recherche dans la CVthèque</p>
+<h2>Recherche dans la CVthèque</h2>
+<p class="src">Dossier complet et liens : onglet Recherche.</p>
+</section>
+
+<section class="slide">
+<p class="k">Problématique</p>
+<h2>Pour une recherche donnée, comment mettre en tête de liste les profils que le recruteur aura vraiment envie de contacter ?</h2>
+
+<p class="src">Énoncé du cas pratique.</p>
+</section>
+
+<section class="slide">
+<h2>Plan</h2>
+<div class="steps">
+<div><b>1</b>Contexte</div>
+<div><b>2</b>État de l’art</div>
+<div><b>3</b>Évaluation et risques</div>
+<div><b>4</b>Solution</div>
+</div>
+<p class="src">Les problèmes rencontrés s’accumulent à gauche ; la solution les règle un par un.</p>
+</section>
+
+<section class="slide sec" data-part="Contexte">
+<p class="k">Partie 1</p>
+<h2>Contexte</h2>
+</section>
+
+<section class="slide">
+<p class="k">L’énoncé</p>
+<h2>Le cœur : l’ordre des profils</h2>
+<div class="vs arrow"><div class="no"><b>On part de</b><p>Une recherche : formulaire ou langage naturel.</p></div><span class="go">→</span><div class="yes"><b>On arrive à</b><p><strong>Classer</strong> pour mettre en tête ceux qu’on aura envie de contacter.</p></div></div>
+<p class="src">Énoncé du cas pratique.</p>
+</section>
+
+<section class="slide">
+<p class="k">Énoncé</p>
+<h2>Les contraintes posées</h2>
+<ul class="dense"><li>Plusieurs <strong>millions de profils</strong>, mis à jour en continu.</li><li>Réponse en <strong>quelques centaines de millisecondes</strong>.</li><li>Fort volume de recherches simultanées.</li><li>Un élément absent du référentiel <strong>n’est pas extrait</strong> du CV.</li><li>Données personnelles, <strong>RGPD</strong>.</li></ul>
+<p class="src">Énoncé du cas pratique.</p>
+</section>
+
+<section class="slide sec" data-part="État de l’art">
+<p class="k">Partie 2</p>
+<h2>État de l’art et problèmes typiques</h2>
+</section>
+
+<section class="slide">
+<p class="k">Ce qui se fait aujourd’hui</p>
+<h2>Les moteurs de recommandation similaires travaillent en deux temps</h2>
+<div class="steps"><div><b>Récupérer</b>Filtres + mots + sens : quelques centaines de profils.</div><div><b>Classer</b>Un modèle appris sur les actions passées des recruteurs.</div></div><ul class="dense" style="margin-top:18px"><li>Un <strong>arbre boosté</strong> (LightGBM, XGBoost) : au niveau d’un réseau de neurones sur ce type de données, et plus rapide.</li><li>Les gros modèles ne servent qu’en petit, distillés.</li></ul>
+<p class="src">LinkedIn Recruiter (Geyik et al., KDD 2018) · Malt (blog tech) · Airbnb (Haldar et al., KDD 2019) · Booking (Bernardi et al., KDD 2019) · Qin et al., ICLR 2021.</p>
+</section>
+
+<section class="slide" data-add="P1">
+<p class="k">Les recruteurs</p>
+<h2>Une recherche trop stricte doit pouvoir être gérée</h2>
+<ul class="dense"><li>Quelques requêtes reformulées, une trentaine de profils réellement regardés.</li><li>Ils veulent des profils <strong>pertinents et frais</strong>, pas exhaustifs.</li><li>Trop de filtres → <strong>zéro résultat</strong>.</li></ul>
+<p class="voice"><b>Chez Hellowork</b>Sur les métiers en tension, peu de profils disponibles, même en élargissant les critères.</p>
+<p class="src">Russell-Rose & Chamberlain, ECIR 2016 · LinkedIn Engineering. · guides CVthèque Hellowork</p>
+</section>
+
+<section class="slide" data-add="P2,P3">
+<p class="k">Comprendre la requête</p>
+<h2>Comprendre la requête : LLM et référentiels</h2>
+<ul class="dense"><li>Aujourd’hui : un <strong>petit LLM</strong> transforme le texte en filtres modifiables. Il peut ajouter de la <strong>latence</strong> ou <strong>mal interpréter</strong> un filtre (un souhait pris pour une obligation).</li><li>Le référentiel de compétences est <strong>incomplet ou pas à jour</strong> (nouvelles technologies, nouveaux métiers) : une compétence absente n’est pas extraite.</li><li>Beaucoup de compétences ne sont jamais écrites dans le CV.</li></ul>
+<p class="voice"><b>Chez Hellowork</b>Beaucoup de candidats ne mettent leur CV à jour qu’en recherche active.</p>
+<p class="src">LinkedIn, CIKM 2025 · ESCO, ROME 4.0. · guides CVthèque Hellowork</p>
+</section>
+
+<section class="slide" data-add="P4">
+<p class="k">Récupérer</p>
+<h2>Chercher sur les mots seuls, ou sur le sens des phrases ?</h2>
+<ul class="dense"><li>Les mots (BM25) gagnent sur les termes rares : « DEAS », « Node.js ».</li><li>Le sens (embeddings) gagne sur les reformulations : « dev front » ≈ « intégrateur React ».</li><li>Les combiner n’apporte pas toujours : <strong>à mesurer</strong>.</li></ul>
+<p class="voice"><b>Chez Hellowork</b>Des candidats trouvent les recherches « parfois à côté » de ce qu’ils cherchent.</p>
+<p class="src">BGE-M3 2024 · Sciavolino et al., EMNLP 2021. · avis Trustpilot</p>
+</section>
+
+<section class="slide" data-add="P5">
+<p class="k">Le label</p>
+<h2>Ce qu’on apprend compte plus que le modèle</h2>
+<div class="steps"><div><b>Bien</b>Le recruteur a contacté.</div><div><b>Mieux</b>Contacté <strong>et le candidat a répondu</strong>.</div><div><b>Encore mieux</b>Contacté, a répondu <strong>et a eu le poste</strong>.</div></div><p>Le modèle doit apprendre sur ce qui compte vraiment : un contact qui aboutit. Chez Hellowork, réponse et embauche ne sont <strong>pas encore collectées</strong> : il faut prévoir leur collecte.</p>
+<p class="src">Ramanath et al., CIKM 2018 (LinkedIn).</p>
+</section>
+
+<section class="slide" data-add="P6">
+<p class="k">Le candidat</p>
+<h2>Un bon profil qui ne répond pas est un mauvais résultat</h2>
+<ul class="dense"><li>Une grande part des candidats contactés ne répond pas ; la disponibilité déclarée se périme.</li><li>Les profils en haut de liste sont sollicités <strong>par tous les recruteurs</strong> : plus ils sont sollicités, moins ils répondent.</li></ul>
+<p class="voice"><b>Chez Hellowork</b><strong>Pas de retour</strong> après un contact : la plainte n° 1 des candidats. Sollicitations hors de leur domaine. Côté recruteurs : les profils rares ne répondent pas ou sont déjà en poste.</p>
+<p class="src">Horton, Management Science 2019 · Horton, Vasserman, Watt 2024. · Trustpilot, 4,3/5 sur 618 avis, échantillon lu en déc. 2026 · guides CVthèque Hellowork</p>
+</section>
+
+<section class="slide" data-add="P7">
+<p class="k">Les logs</p>
+<h2>Les traces des recruteurs sont biaisées</h2>
+<ul class="dense"><li><strong>Position</strong> : on contacte ce qui est en haut parce que c’est en haut.</li><li><strong>Nouveaux profils</strong> : sans historique, le modèle les sous-classe.</li><li>Un profil non contacté n’est pas un mauvais profil : il n’a peut-être jamais été vu.</li></ul>
+<p class="src">Joachims et al., SIGIR 2005 · Haldar et al. 2020 (Airbnb).</p>
+</section>
+
+<section class="slide sec" data-part="Évaluation et risques">
+<p class="k">Partie 3</p>
+<h2>Évaluation et risques</h2>
+</section>
+
+<section class="slide" data-add="P8">
+<p class="k">Hors ligne</p>
+<h2>Le hors-ligne ne prédit pas le gain réel</h2>
+<ul class="dense"><li>Un modèle meilleur hors ligne n’est pas forcément meilleur en ligne.</li><li>Le hors-ligne sert de <strong>contrôle de santé</strong>, pas de verdict.</li></ul>
+<p class="src">Bernardi et al., KDD 2019 (Booking).</p>
+</section>
+
+<section class="slide" data-add="P9">
+<p class="k">En ligne</p>
+<h2>Un A/B par recruteur est biaisé</h2>
+<ul class="dense"><li>Les deux groupes se disputent <strong>les mêmes candidats</strong> : le gain mesuré est faux.</li><li>Mieux : randomiser par marché (métier × zone), et commencer par l’<strong>interleaving</strong>.</li></ul>
+<p class="src">Chapelle et al., TOIS 2012 · Holtz et al., Management Science 2025.</p>
+</section>
+
+<section class="slide" data-add="P10">
+<p class="k">Équité et droit</p>
+<h2>Ce qui nous concerne</h2>
+<ul class="dense"><li>Les contacts passés portent les <strong>biais des recruteurs</strong> : un modèle appris dessus les reproduit.</li><li>Trier des CV est un usage <strong>à haut risque</strong> pour la réglementation européenne : mesurer les biais, documenter, un humain décide.</li><li>RGPD : supprimer un profil, c’est aussi le supprimer des index et de l’entraînement.</li></ul>
+<p class="src">Hangartner et al., Nature 2021 · AI Act · CNIL.</p>
+</section>
+
+<section class="slide sec" data-part="Solution">
+<p class="k">Partie 4</p>
+<h2>Solution</h2>
+</section>
+
+<section class="slide">
+<p class="k">La solution en une diapo</p>
+<h2>Classer par la probabilité d’un contact qui aboutit</h2>
+<div class="steps">
+<div><b>1 · Comprendre</b>Buddi : formulaire, ou texte libre qui le remplit via LangGraph.</div>
+<div><b>2 · Récupérer</b>Elasticsearch 9 : mots + sens, 500 profils.</div>
+<div><b>3 · Classer</b>XGBoost dans Elasticsearch, appris sur les contacts qui aboutissent.</div>
+<div><b>4 · Afficher</b>Top 30, avec la preuve.</div>
+<div><b>5 · Apprendre</b>Collecter réponses et embauches → réentraînement.</div>
+</div>
+<p>Trier par la chance que le contact <strong>aboutisse</strong>, pas par ressemblance seule.</p>
+<p class="src">Architecture standard des moteurs de recherche de profils (LinkedIn, Malt).</p>
+</section>
+
+<section class="slide">
+<p class="k">Dans votre stack</p>
+<h2>Chaque bloc dans la stack actuelle</h2>
+<table class="dt">
+<tr><th>Bloc</th><th>Brique existante</th><th>Ce que j’ajoute</th></tr>
+<tr><td>1 · Comprendre</td><td>Buddi : formulaire, ou texte via LangGraph</td><td>nœud : filtres durs / souhaits, liens au référentiel</td></tr>
+<tr><td>Référentiel</td><td>Neo4j</td><td>formation → compétences (RNCP)</td></tr>
+<tr><td>2 · Récupérer</td><td>Elasticsearch 9</td><td>BM25 + vecteurs, fusion RRF</td></tr>
+<tr><td>3 · Classer</td><td>Elasticsearch 9</td><td>XGBoost en rescorer Learning To Rank</td></tr>
+<tr><td>4 · Afficher</td><td>Buddi</td><td>surlignage : la preuve dans le CV</td></tr>
+<tr><td>5 · Apprendre</td><td>tracking, en cours</td><td>+ rang, réponse, embauche</td></tr>
+</table>
+<p><strong>Ajouts</strong> : modèle d’embeddings (API d’inférence ES) pour le sens ; entraînement XGBoost hors ligne.<br><strong>Hypothèses</strong> : référentiel copié dans l’index ES ; licence ES avec Learning To Rank, sinon petit service de scoring.</p>
+<p class="src">Stack présentée par Hellowork · Elastic, docs « RRF retriever » et « Learning To Rank » (modèles d’arbres boostés, import via Eland).</p>
+</section>
+
+<section class="slide">
+<p class="k">Les données</p>
+<h2>Ce qu’on a sous la main</h2>
+<table class="dt">
+<tr><td><strong>Le profil</strong></td><td>CV + champs : métier, compétences, diplôme, école, lieu.</td></tr>
+<tr><td><strong>Les référentiels</strong></td><td>Hellowork + ROME, RNCP, FINESS.</td></tr>
+<tr><td><strong>Les traces</strong></td><td>Recruteurs : affiché, consulté, contacté. Candidats : candidatures, connexions.</td></tr>
+</table>
+<p class="src">Énoncé, « Données disponibles et contraintes ».</p>
+</section>
+
+<section class="slide solx" data-arch="rec,q" data-solve="P2">
+<div class="txt">
+<p class="k">Solution · bloc 1</p>
+<h2>Comprendre la requête : obligatoire ou souhaité ?</h2>
+<div class="sol">
+<span class="t">P2</span><div><p><strong>Existe déjà</strong> : le recruteur tape une phrase, un LLM la traduit en filtres du formulaire, le recruteur les voit et les corrige. C’est le <strong>seul rôle du LLM</strong> : un appel par recherche, jamais dans le classement.</p></div>
+<span class="t">+</span><div><p><strong>Ce que j’ajoute</strong> : séparer les <strong>filtres durs</strong>, qui excluent, des <strong>souhaits</strong>, qui font seulement monter. Et relier chaque mot au référentiel <strong>Neo4j</strong>, pour trouver aussi les synonymes.</p></div>
+<span class="t">⏱</span><div><p><strong>Latence</strong> : petit modèle dédié, cache des requêtes fréquentes, délai max ~1 s, sinon repli sur la recherche par mots.</p></div>
+</div>
+<div class="fil one"><div><b>Exemple · aide-soignante</b>« Aide-soignante de nuit, EHPAD près de Bordeaux, idéalement soins palliatifs »<br>→ Filtres durs : aide-soignant, <strong>DEAS</strong>, Bordeaux 30 km, nuit.<br>→ Souhait (« idéalement ») : soins palliatifs. Sans cette expérience, la candidate reste dans la liste, juste plus bas.</div></div>
+<p class="src">helloworkplace.fr (déc. 2025, août 2026) · Liu et al., CIKM 2025 (LinkedIn).</p>
+</div>
+<div class="arch"></div>
+</section>
+
+<section class="slide solx" data-arch="e" data-solve="P3">
+<div class="txt">
+<p class="k">Solution · données</p>
+<h2>Enrichir les profils : ce que le CV ne dit pas</h2>
+<div class="sol">
+<span class="t">P3</span><div><p><strong>Par la formation</strong> : les compétences des anciens deviennent <strong>probables</strong> :</p><div class="mx"><math display="block"><mi>p</mi><mo>(</mo><mi>c</mi><mo>|</mo><mi>f</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mtext>anciens de&#160;</mtext><mi>f</mi><mtext>&#160;qui déclarent&#160;</mtext><mi>c</mi></mrow><mrow><mtext>anciens de&#160;</mtext><mi>f</mi></mrow></mfrac></math></div><p>Fiches <strong>RNCP</strong>, stockées dans <strong>Neo4j</strong>.</p></div>
+<span class="t">+</span><div><p><strong>Par l’employeur</strong> : « Résidence Les Jardins » → registre FINESS → EHPAD.</p></div>
+</div>
+<div class="fil one"><div><b>Exemple · développeur web</b>60 % de la promo déclarent Node.js : un diplômé qui ne l’écrit pas remonte aussi, avec un poids plus faible.</div></div>
+<p class="src">RNCP (France Compétences) · FINESS · ROME 4.0, en licence ouverte.</p>
+</div>
+<div class="arch"></div>
+</section>
+
+<section class="slide solx" data-arch="r" data-solve="P1,P4">
+<div class="txt">
+<p class="k">Solution · bloc 2</p>
+<h2>Récupérer large, filtrer peu</h2>
+<div class="sol">
+<span class="t">P1</span><div><p>Filtres durs seulement pour les vrais murs (diplôme, contrat). Rayon, années : <strong>préférences</strong>. Moins de 30 résultats → on élargit.</p></div>
+<span class="t">P4</span><div><p><strong>Mots</strong> (BM25) + <strong>sens</strong> (vecteurs), fusionnés par RRF :</p><div class="mx"><math display="block"><mtext>score</mtext><mo>(</mo><mi>d</mi><mo>)</mo><mo>=</mo><munder><mo>∑</mo><mrow><mi>k</mi></mrow></munder><mfrac><mrow><mn>1</mn></mrow><mrow><mn>60</mn><mo>+</mo><msub><mrow><mtext>rang</mtext></mrow><mrow><mi>k</mi></mrow></msub><mo>(</mo><mi>d</mi><mo>)</mo></mrow></mfrac></math></div></div>
+</div>
+<div class="fil one"><div><b>Exemple · développeur web</b>32 km, 6 ans d’expérience : visible, juste plus bas. « Node.js » trouvé par les mots, « dev JavaScript full-stack » par le sens.</div></div>
+<p class="src">Robertson (BM25) · Cormack et al., SIGIR 2009 (RRF) · BGE-M3 2024.</p>
+</div>
+<div class="arch"></div>
+</section>
+
+<section class="slide solx" data-arch="c" data-solve="P6">
+<div class="txt">
+<p class="k">Solution · bloc 3</p>
+<h2>Classer : un contact qui aboutit</h2>
+<div class="sol">
+<span class="t">P6</span><div><p><strong>XGBoost</strong> (LambdaMART), dans Elasticsearch, classe les 500 sur les notes 0 à 5, puis pénalise les profils très sollicités :</p><div class="mx"><math display="block"><mtext>score</mtext><mo>=</mo><msub><mrow><mi>f</mi></mrow><mrow><mtext>XGB</mtext></mrow></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>−</mo><mi>β</mi><mi>log</mi><mo>(</mo><mn>1</mn><mo>+</mo><msub><mrow><mi>n</mi></mrow><mrow><mtext>7&#160;j</mtext></mrow></msub><mo>)</mo></math></div></div>
+<span class="t"></span><div><p>Variables : mots, sens, compétences, distance, fraîcheur, <strong>activité récente</strong>.</p></div>
+<span class="t">P7</span><div><p>Profil nouveau : valeurs empruntées aux profils proches.</p></div>
+</div>
+<div class="fil one"><div><b>Exemple · aide-soignante</b>Deux aides-soignantes équivalentes : celle qui a postulé cette semaine passe devant celle inactive depuis huit mois.</div></div>
+<p class="src">Burges 2010 (LambdaMART) · Chen & Guestrin, KDD 2016 (XGBoost) · Elastic, Learning To Rank.</p>
+</div>
+<div class="arch"></div>
+</section>
+
+<section class="slide solx" data-arch="a" data-solve="">
+<div class="txt">
+<p class="k">Solution · bloc 4</p>
+<h2>Afficher une preuve, pas un argumentaire</h2>
+<div class="sol">
+<span class="t">→</span><div><p>Top 30 : les critères <strong>trouvés</strong>, avec la ligne du CV qui les prouve. Pas de texte de LLM.</p></div>
+<span class="t">+</span><div><p>Pas dix profils identiques en tête.</p><p><strong>Profils équivalents : ordre varié entre recruteurs</strong>, pour répartir les sollicitations.</p></div>
+</div>
+<div class="fil one"><div><b>Exemple · développeur web</b>✓ React · 4 ans · « Développeur front, 2020-2024 »<br>✓ Node.js · cité dans 2 expériences<br>~ 22 km · ~ 6 ans d’expérience (souhait : 3 à 5)</div></div>
+<p class="src">Bansal et al., CHI 2021 · Carbonell & Goldstein, SIGIR 1998.</p>
+</div>
+<div class="arch"></div>
+</section>
+
+<section class="slide solx" data-arch="l" data-solve="P5,P7">
+<div class="txt">
+<p class="k">Solution · bloc 5</p>
+<h2>Apprendre : des traces aux étiquettes</h2>
+<div class="sol">
+<span class="t">P5</span><div><p>Note par profil affiché : 0 ignoré, 1 consulté, 2 enregistré, 3 contacté, <strong>4 a répondu</strong>, <strong>5 a eu le poste</strong>. Sans réponse après 14 jours : échec.</p></div>
+<span class="t">P7</span><div><p>Biais de position : un exemple en bas de liste compte <strong>plus</strong> :</p><div class="mx"><math display="block"><msub><mrow><mi>w</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>p</mi><mo>(</mo><msub><mrow><mtext>rang</mtext></mrow><mrow><mi>i</mi></mrow></msub><mo>)</mo></mrow></mfrac></math></div></div>
+</div>
+<div class="fil one"><div><b>Exemple · aide-soignante</b>Contactée lundi, répond jeudi, embauchée : note 5.</div></div>
+<p class="src">Joachims et al., WSDM 2017 · Agarwal et al., WSDM 2019.</p>
+</div>
+<div class="arch"></div>
+</section>
+
+<section class="slide">
+<p class="k">Solution · collecte</p>
+<h2>Collecter ce qui manque aujourd’hui</h2>
+<table class="dt">
+<tr><th>Signal</th><th>Pourquoi</th><th>Comment le collecter</th></tr>
+<tr><td><strong>Rang affiché</strong></td><td>biais de position</td><td>journal des affichages</td></tr>
+<tr><td><strong>Réponse</strong></td><td>note 4</td><td>messagerie Buddi + boutons « intéressé / pas intéressé »</td></tr>
+<tr><td><strong>Embauche</strong></td><td>note 5</td><td>question au recruteur à la clôture + statut « en poste »</td></tr>
+</table>
+<p>Branché sur le tracking en cours. <strong>En attendant</strong> : activité du candidat dans les 7 jours.</p>
+<p class="src">Hypothèses sur les points de collecte, à valider avec les équipes produit.</p>
+</section>
+
+<section class="slide solx" data-arch="v" data-solve="P8,P9">
+<div class="txt">
+<p class="k">Solution · transverse</p>
+<h2>Évaluer avant et après la mise en ligne</h2>
+<div class="sol">
+<span class="t">P8</span><div><p><strong>Hors ligne</strong> : les bonnes notes en haut ?</p><div class="mx"><math display="block"><mtext>NDCG@30</mtext><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mtext>IDCG</mtext></mrow></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mn>30</mn></munderover><mfrac><mrow><msup><mrow><mn>2</mn></mrow><mrow><msub><mrow><mi>y</mi></mrow><mrow><mi>i</mi></mrow></msub></mrow></msup><mo>−</mo><mn>1</mn></mrow><mrow><msub><mrow><mi>log</mi></mrow><mrow><mn>2</mn></mrow></msub><mo>(</mo><mi>i</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></mfrac></math></div></div>
+<span class="t">P9</span><div><p><strong>En ligne</strong> : interleaving, puis A/B <strong>par marché</strong> :</p><div class="mx"><math display="block"><mi>n</mi><mo>≈</mo><mfrac><mrow><mn>16</mn><msup><mrow><mi>σ</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><msup><mrow><mi>Δ</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></mfrac><mtext>&#160;&#160;profils par bras</mtext></math></div></div>
+</div>
+<p class="src">Järvelin & Kekäläinen 2002 · Chapelle et al., TOIS 2012 · Kohavi et al. 2009.</p>
+</div>
+<div class="arch"></div>
+</section>
+
+<section class="slide solx" data-arch="g" data-solve="P10">
+<div class="txt">
+<p class="k">Solution · transverse</p>
+<h2>Des garde-fous mesurables</h2>
+<div class="sol">
+<span class="t">P10</span><div><p><strong>Ni nom, ni prénom, ni photo, ni âge</strong> pour le modèle, même dans le texte du CV.</p><p><strong>Test du prénom</strong>, en interne sur des copies : on change le prénom, le rang ne bouge pas.</p><p><strong>Exposition</strong> proportionnelle à la pertinence.</p></div>
+<span class="t">→</span><div><p>RGPD : suppression propagée. AI Act : biais documentés, le recruteur décide.</p></div>
+</div>
+<p class="src">Singh & Joachims, KDD 2018 · AI Act art. 10 et 14.</p>
+</div>
+<div class="arch"></div>
+</section>
+
+<section class="slide solx final" data-arch="" data-solve="">
+<div class="txt">
+<p class="k">Notre réponse à l’énoncé</p>
+<h2>L’architecture complète</h2>
+<div class="sol">
+<span class="t">1</span><div><p>Comprendre : Buddi, formulaire ou texte via LangGraph.</p></div>
+<span class="t">2</span><div><p>Récupérer : Elasticsearch 9, mots + sens, RRF → 500 profils.</p></div>
+<span class="t">3</span><div><p>Classer : XGBoost en rescorer Learning To Rank, notes 0 à 5.</p></div>
+<span class="t">4</span><div><p>Afficher : top 30 et critères appariés.</p></div>
+<span class="t">5</span><div><p>Apprendre : notes 0 à 5, corrigées de la position.</p></div>
+</div>
+<p class="src">Sources détaillées : onglet Recherche.</p>
+</div>
+<div class="arch"></div>
+</section>
+
+<section class="slide">
+<p class="k">Regard critique</p>
+<h2>Forces et faiblesses</h2>
+<div class="vs"><div class="yes"><b>Forces</b><p>Dans la stack actuelle. Vise le contact qui aboutit. Rapide. Évaluation qui tient compte de la concurrence.</p></div><div class="no"><b>Faiblesses</b><p>Réponse et embauche pas encore collectées. Learning To Rank selon la licence. Compétences déduites parfois fausses. Gain mots + sens à mesurer. Biais des recruteurs.</p></div></div>
+<p class="src">Chaque faiblesse a sa mesure dans le plan d’évaluation.</p>
+</section>
+
+<section class="slide" data-part="Conclusion">
+<p class="k">Conclusion</p>
+<h2>Ce qu’il faut retenir</h2>
+<div class="row" style="grid-template-columns:1fr 1fr">
+<div><p class="n" style="font-size:24px">L’objectif</p><p style="font-size:19px;line-height:1.45">Trier par la chance qu’un contact <strong>aboutisse</strong>, pas seulement par ressemblance.</p></div>
+<div><p class="n" style="font-size:24px">Les nouveautés</p><p style="font-size:19px;line-height:1.45"><strong>Joignabilité</strong> et congestion dans le classement. Compétences <strong>déduites de la formation</strong>. <strong>Réponse et embauche</strong> collectées pour apprendre.</p></div>
+</div>
+<p style="font-size:19px;line-height:1.7;margin-top:18px"><strong>Recruteur</strong> : ceux qui vont répondre en tête.<br><strong>Candidat</strong> : moins de sollicitations inutiles.<br><strong>Hellowork</strong> : mesuré sur les contacts qui aboutissent.</p>
+<p class="src">Synthèse.</p>
+</section>
+
+<section class="slide" data-part="Méthode">
+<p class="k">Ma méthode de travail</p>
+<h2>Tenir le temps imparti</h2>
+<div class="steps">
+<div><b>45 min · Recherche</b>Recherche multi-agents sur une vingtaine d’axes, chaque source revérifiée par un second agent, puis lecture des synthèses et des sources clés.</div>
+<div><b>30 min · Réflexion</b>Itérations avec l’IA pour dégager, dans les grandes lignes, ce qu’il faut : les problèmes à résoudre et la direction de la solution.</div>
+<div><b>20 min · Construction</b>Préciser la solution : les modèles (LLM de requête, BM25 + vecteurs, XGBoost LambdaMART), les métriques (NDCG@30, contact + réponse) et comment les blocs de l’architecture s’enchaînent.</div>
+<div><b>30 min · Restitution</b>Le site et cette présentation.</div>
+</div>
+<p class="src">Outil : Claude (Anthropic), en mode multi-agents pour la recherche. Sources détaillées : onglet Recherche.</p>
+</section>
+
+<section class="slide sec">
+<h2>Merci pour votre écoute</h2>
+</section>
+
+</div></div></div>
+
+<div class="bar"><button type="button" id="prev" aria-label="Diapo précédente">←</button><span id="count"></span><button type="button" id="next" aria-label="Diapo suivante">→</button></div>
+
+<script>
+(function(){
+  var PB={P1:"Filtres trop stricts → zéro résultat",P2:"LLM : latence, filtres mal compris",P3:"Compétences absentes du référentiel ou du CV",P4:"Mots seuls ou sens des phrases ?",P5:"Label : aller au-delà de « contacté »",P6:"Qui va répondre ? (joignabilité, congestion)",P7:"Logs biaisés : position, nouveaux profils",P8:"Le hors-ligne trompe",P9:"A/B biaisé par la concurrence",P10:"Discrimination"};
+  var s=[].slice.call(document.querySelectorAll('.slide')),i=0;
+  function ids(el,a){return (el.getAttribute(a)||'').split(',').filter(Boolean)}
+  var CAT=[["Requête & récupération",["P1","P2","P3","P4"]],["Classement & logs",["P5","P6","P7"]],["Évaluation",["P8","P9"]],["Responsabilité",["P10"]]];
+  var B={rec:[0,0,260,84,"Requête recruteur",["formulaire ou texte libre"],""],
+    q:[0,124,260,84,"1 · Comprendre",["Buddi + LangGraph","filtres durs vs souhaits"],""],
+    e:[346,0,138,332,"Données",["CV + champs","école, diplôme","activité","Neo4j :","référentiel","+ RNCP","+ FINESS"],"lane"],
+    r:[0,248,260,84,"2 · Récupérer",["ES9 : BM25 + vecteurs","retriever RRF → 500"],""],
+    c:[0,372,260,84,"3 · Classer",["ES9 : rescorer LTR","XGBoost, notes 0-5"],""],
+    a:[0,496,260,84,"4 · Afficher",["Buddi : top 30","+ surlignage preuve"],""],
+    l:[346,372,138,208,"5 · Apprendre",["tracking :","rang, contact","réponse, poste","→ notes 0-5","poids","1/p(rang)","↺ réentraîne"],"lane"],
+    v:[0,620,484,64,"Évaluer",["NDCG@30 → interleaving → A/B par marché"],"tr"],
+    g:[0,724,484,64,"Garde-fous",["test du prénom · exposition · RGPD, AI Act"],"tr"]};
+  var MONO={};
+  var AR=[["q","rec","M130 84 V118","texte ou formulaire",140,106],["r","q","M130 208 V242","filtres + souhaits",140,230],["c","r","M130 332 V366","500 profils",140,354],["a","c","M130 456 V490","profils classés",140,478],["v","a","M130 580 V614","mesures",140,602],["g","v","M130 684 V718","contrôles",140,706],["e","q","M346 166 H266","référentiel",305,157,1],["e","r","M346 290 H266","profils",305,281,1],["l","c","M346 414 H266","modèle",305,405,1],["l","a","M260 538 H340","actions",302,529,1]];
+  function arch(on,fresh){
+    var o='<svg viewBox="-10 -6 502 800" role="img" aria-label="Architecture de la solution">';
+    o+='<defs><marker id="mk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4b1fb8"/></marker></defs>';
+    AR.forEach(function(x){if(on[x[0]]&&on[x[1]]){o+='<path class="ar" d="'+x[2]+'" marker-end="url(#mk)"/>';if(x[3])o+='<text class="al2" x="'+x[4]+'" y="'+x[5]+'"'+(x[6]?' text-anchor="middle" style="font-size:13px"':'')+'>'+x[3]+'</text>'}});
+    Object.keys(B).forEach(function(k){if(!on[k])return;var b=B[k],cl='b '+b[6]+(fresh[k]?' new':''),y=b[1]+(b[4]?27:26);
+      o+='<g class="'+cl+'"><rect x="'+b[0]+'" y="'+b[1]+'" width="'+b[2]+'" height="'+b[3]+'" rx="10"/>';
+      if(b[4])o+='<text class="tt" x="'+(b[0]+12)+'" y="'+y+'">'+b[4]+'</text>';
+      b[5].forEach(function(t,j){var m=(MONO[k]||[]).indexOf(j)>-1;o+='<text class="'+(m?'m':'d')+'" x="'+(b[0]+12)+'" y="'+(b[4]?y+24+j*22:y)+'">'+t.replace(/</g,'&lt;')+'</text>'});o+='</g>'});
+    return o+'</svg>';
+  }
+  s.forEach(function(el){var a=ids(el,'data-add');if(!a.length)return;var d=document.createElement('div');d.className='pbcall';
+    a.forEach(function(p){d.innerHTML+='<div><b>Problème '+p.slice(1)+'</b>'+PB[p]+'</div>'});
+    var src=el.querySelector('.src');if(src)el.insertBefore(d,src);else el.appendChild(d)});
+  s.forEach(function(el){var a=ids(el,'data-solve');if(!a.length)return;var d=document.createElement('div');d.className='pbok';
+    a.forEach(function(p){d.innerHTML+='<div><b>✓ Problème '+p.slice(1)+' réglé</b>'+PB[p]+'</div>'});
+    var src=el.querySelector('.src');src.parentNode.insertBefore(d,src)});
+  function box(){
+    var seen={},solved={},gone={},now=ids(s[i],'data-add'),nowS=ids(s[i],'data-solve');
+    for(var j=0;j<=i;j++){ids(s[j],'data-add').forEach(function(p){seen[p]=1});ids(s[j],'data-solve').forEach(function(p){solved[p]=1;if(j<i)gone[p]=1})}
+    var ol=document.getElementById('pblist');ol.innerHTML='';var nb=Object.keys(seen).length,hit=null;
+    if(!nb){ol.innerHTML='<li class="empty">Les problèmes s’accumuleront ici.</li>'}
+    CAT.forEach(function(c){var ps=c[1].filter(function(p){return seen[p]&&!gone[p]});if(!ps.length)return;
+      var h=document.createElement('li');h.className='cat';h.textContent=c[0];ol.appendChild(h);
+      ps.forEach(function(p){var li=document.createElement('li');
+        li.className=(now.indexOf(p)>-1?'new ':'')+(solved[p]?'solved ':'')+(nowS.indexOf(p)>-1?'justsolved':'');
+        li.innerHTML='<span class="id">'+p+'</span><span>'+PB[p]+'</span>';ol.appendChild(li);
+        if(!hit&&(now.indexOf(p)>-1||nowS.indexOf(p)>-1))hit=li})});
+    if(nb&&!ol.children.length)ol.innerHTML='<li class="empty">Tous les problèmes sont traités.</li>';
+    if(hit)setTimeout(function(){hit.scrollIntoView({block:'nearest'})},0);
+    var ns=Object.keys(solved).length;
+    document.getElementById('pbcnt').textContent=nb?(nb-ns)+' ouvert'+(nb-ns>1?'s':'')+(ns?' · '+ns+' résolu'+(ns>1?'s':''):''):'';
+    var ad=s[i].querySelector('.arch');
+    if(ad){var on={},fr={},fin=s[i].classList.contains('final');
+      for(var j=0;j<=i;j++){ids(s[j],'data-arch').forEach(function(k){on[k]=1})}
+      if(!fin)ids(s[i],'data-arch').forEach(function(k){fr[k]=1});
+      ad.innerHTML=arch(on,fr)}
+    s.forEach(function(x,j){if(j!==i){var o=x.querySelector('.arch');if(o)o.innerHTML=''}});
+  }
+  var parts=s.map(function(x,j){return x.dataset.part?j:-1}).filter(function(j){return j>-1});
+  var toc=document.getElementById('toc');
+  parts.forEach(function(j){var b=document.createElement('button');b.type='button';b.textContent=s[j].dataset.part;b.onclick=function(){go(j)};toc.appendChild(b)});
+  function tocUpd(){var cur=0;parts.forEach(function(j,n){if(j<=i)cur=n});[].forEach.call(toc.children,function(b,n){b.className=n===cur?'cur':(n<cur?'done':'')});
+    document.getElementById('pnum').textContent=(i+1)+' / '+s.length;
+    var st=parts.length&&i>=parts[0]?parts[cur]:0,en=(cur+1<parts.length&&i>=parts[0])?parts[cur+1]-1:(i<(parts[0]||0)?(parts[0]||s.length)-1:s.length-1),tot=en-st+1,k=i-st+1;
+    document.getElementById('plab').textContent=(i>=(parts[0]||0)&&parts.length?s[st].dataset.part+' · ':'')+k+' / '+tot;
+    document.getElementById('pfill').style.width=(k/tot*100)+'%';}
+  function go(n){i=Math.max(0,Math.min(s.length-1,n));s.forEach(function(x,j){x.classList.toggle('on',j===i)});box();tocUpd();
+    document.getElementById('count').textContent=(i+1)+' / '+s.length;
+    document.getElementById('prog').style.width=((i+1)/s.length*100)+'%';
+    history.replaceState(null,'','#'+(i+1));}
+  document.getElementById('prev').onclick=function(){go(i-1)};
+  document.getElementById('next').onclick=function(){go(i+1)};
+  document.addEventListener('keydown',function(e){
+    if(['ArrowRight','PageDown',' '].indexOf(e.key)>-1){e.preventDefault();go(i+1)}
+    else if(['ArrowLeft','PageUp'].indexOf(e.key)>-1){e.preventDefault();go(i-1)}
+    else if(e.key==='Home')go(0);else if(e.key==='End')go(s.length-1);
+    else if(e.key==='f'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}});
+  document.getElementById('stage').addEventListener('click',function(e){if(e.target.closest('a'))return;var r=this.getBoundingClientRect();go(e.clientX>r.left+r.width/2?i+1:i-1)});
+  addEventListener('hashchange',function(){var n=parseInt(location.hash.slice(1),10);if(n&&n-1!==i)go(n-1)});
+  go((parseInt(location.hash.slice(1),10)||1)-1);
+})();
+</script>
+</body>
+</html>
